@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Pending from "../components/Pending.astro";
+import { BRAND, DISCLAIMER } from "../config/site";
+
+const sections = [
+  "Acceptance of terms",
+  "Membership and eligibility",
+  "Access Credits (AC)",
+  "Member conduct and consent",
+  "No investment advice",
+  "Limitation of liability",
+  "Changes to these terms",
+  "Contact",
+];
+---
+<Base title="Terms" description={`Terms of use for the ${BRAND} website and membership.`}>
+  <PageHero kicker="Legal" title="Terms">
+    <Pending>Terms to be supplied by counsel</Pending>
+  </PageHero>
+  <section class="tight">
+    <div class="wrap prose">
+      {sections.map((s) => (
+        <>
+          <h3>{s}</h3>
+          <p class="muted">{s === "No investment advice" ? DISCLAIMER : "To come."}</p>
+        </>
+      ))}
+    </div>
+  </section>
+</Base>

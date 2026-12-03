@@ -1,0 +1,42 @@
+---
+// Optional high-touch enablement from the parent brand. Shared by Home and How It Works.
+// Artwork from page 1 of the Access-X overview.
+import { BRAND, PARENT } from "../config/site";
+---
+<div class="enable reveal" id="enablement">
+  <div class="enable-head">
+    <span class="kicker">Optional high-touch enablement</span>
+    <img src="/overview/visionary-signature.jpg" alt={PARENT.name} class="art sig" loading="lazy" />
+    <h3>Human support, from {PARENT.name}.</h3>
+    <p class="muted">{PARENT.name} formed {BRAND} and stays involved as its consultancy partner. For members who want it, {PARENT.name} adds human support on top of the automated platform.</p>
+  </div>
+  <div class="enable-cards">
+    <div class="enable-card">
+      <img src="/overview/enable-rcm.jpg" alt="A team member working through contact data at a desk" class="art" loading="lazy" />
+      <span class="for">Supports 01 · Relationship Capital Management</span>
+      <h4>RCM enablement</h4>
+      <p>Hands-on help with data intake, review sessions and ongoing management of your RCM.</p>
+    </div>
+    <div class="enable-card">
+      <img src="/overview/enable-meetings.jpg" alt="A small team coordinating introductions and meetings" class="art" loading="lazy" />
+      <span class="for">Supports 03 · Arranged Meetings</span>
+      <h4>Meeting enablement</h4>
+      <p>A business and private wealth concierge for curated double opt-in introductions and supported meetings.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .enable { margin-top: 36px; border: 1px dashed color-mix(in srgb, var(--shard) 35%, transparent); border-radius: calc(var(--radius) + 6px); padding: 36px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 36px; align-items: center; }
+  .enable-head { display: grid; gap: 14px; justify-items: start; }
+  .enable-head h3 { font-size: 26px; }
+  .enable-head .sig { width: 140px; padding: 4px 10px; border-radius: 10px; }
+  .enable-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .enable-card { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 14px 24px; background: var(--bg-panel); display: grid; gap: 10px; align-content: start; }
+  .enable-card > :not(img) { padding: 0 10px; }
+  .enable-card img { aspect-ratio: 1.5; object-fit: contain; margin-bottom: 6px; }
+  .for { font-family: var(--font-display); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .enable-card p { color: var(--ink-muted); font-size: 15px; }
+  @media (max-width: 1000px) { .enable { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .enable { padding: 24px 18px; } .enable-cards { grid-template-columns: 1fr; } }
+</style>

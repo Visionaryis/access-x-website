@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Pending from "../components/Pending.astro";
+import Closing from "../components/Closing.astro";
+import { BRAND, DISCLAIMER } from "../config/site";
+
+const flow = [
+  { who: "Member", what: "Refers a relationship into the network. The referral is recorded." },
+  { who: BRAND, what: "Tracks attribution through every introduction and opportunity that follows." },
+  { who: "Opportunity", what: "The relationship may lead to an opportunity between members. The attribution record stays attached." },
+  { who: "Licensed partner", what: "A registered broker-dealer handles any fees, within applicable regulations." },
+  { who: "Member", what: "Is credited for the relationship they originated." },
+];
+---
+<Base title="Attribution & Compliance" description={`How ${BRAND} attributes every relationship, and how any back-end fees are coordinated through registered, licensed partners.`}>
+  <PageHero
+    kicker="Attribution & compliance"
+    title="Every relationship is tracked. Every fee runs through licensed partners."
+    lead={`${BRAND} does not act as a broker. Here is how attribution and fees work, in plain terms.`}
+  >
+    <Pending>Draft copy: needs approval from counsel and the broker-dealer partner before launch</Pending>
+  </PageHero>
+
+  <section class="tight">
+    <div class="wrap grid-3">
+      <div class="card reveal">
+        <span class="idx">01</span>
+        <h3>Every relationship is attributed</h3>
+        <p>When a member refers a relationship into {BRAND}, the system records who made the connection. That record follows the relationship through every introduction and opportunity it leads to.</p>
+      </div>
+      <div class="card reveal">
+        <span class="idx">02</span>
+        <h3>Fees go through licensed partners</h3>
+        <p>Where an opportunity results in a transaction, any fees are handled within applicable regulations and coordinated with partnered, registered broker-dealers.</p>
+        <Pending block>Wording on SPVs and forward contracts is held back until counsel approves it for a public page.</Pending>
+      </div>
+      <div class="card accent reveal">
+        <span class="idx">03</span>
+        <h3>{BRAND} is not a broker-dealer</h3>
+        <p>{BRAND} provides relationship management software and membership services. It does not offer securities or give investment advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2>From referral to credited member.</h2>
+        <p class="muted">{BRAND} tracks attribution at every step, but any fee passes only through the registered broker-dealer partner.</p>
+      </div>
+      <ol class="flow reveal">
+        {flow.map((s) => (
+          <li class:list={{ licensed: s.who === "Licensed partner" }}>
+            <strong>{s.who}</strong>
+            <span>{s.what}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap prose reveal">
+      <span class="kicker">Disclaimer</span>
+      <p style="margin-top:20px">{DISCLAIMER}</p>
+    </div>
+  </section>
+
+  <Closing headline="Questions? Contact us." button="Contact us" href="/request-access" />
+</Base>
+
+<style>
+  .flow { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; counter-reset: f; }
+  .flow li { background: var(--bg-raised); padding: 28px 22px; display: grid; gap: 10px; align-content: start; counter-increment: f; position: relative; }
+  .flow li::before { content: counter(f, decimal-leading-zero); font-family: var(--font-display); font-size: 12px; color: var(--ink-muted); }
+  .flow strong { font-family: var(--font-display); font-weight: 500; font-size: 17px; }
+  .flow span { color: var(--ink-muted); font-size: 14px; }
+  .flow li.licensed { background: var(--accent-soft); }
+  .flow li.licensed strong { color: var(--accent); }
+  @media (max-width: 900px) { .flow { grid-template-columns: 1fr; } }
+</style>

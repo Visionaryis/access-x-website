@@ -1,0 +1,174 @@
+---
+import Base from "../layouts/Base.astro";
+import Pending from "../components/Pending.astro";
+import { BRAND, LINKS } from "../config/site";
+
+const roles = ["Principal or family office", "Founder or operator", "Investor or fund manager", "Network operator", "Advisor"];
+const sizes = ["Under 500 contacts", "500–2,000 contacts", "2,000–10,000 contacts", "Over 10,000 contacts"];
+// Booking and survey links are still pending; the thank-you screen shows them only once set
+const hasFollowUps = LINKS.booking !== "#" || LINKS.survey !== "#";
+const interests = ["Organizing my relationships", "AI and automation", "Human support", "Connecting to new networks", "Earning Access Credits"];
+---
+<Base title="Request Access" description={`${BRAND} is by invitation and application. Tell us about yourself and your network, and we will set up a short conversation.`}>
+  <div class="page-hero">
+    <div class="wrap ra">
+      <div class="intro">
+        <span class="kicker">Request access</span>
+        <h1>Tell us about you and your network.</h1>
+        <p class="lead">{BRAND} is by invitation and application. Tell us about yourself and your network, and we'll set up a short conversation to see where we can help most.</p>
+        <ol class="next">
+          <li><strong>Apply</strong><span>Two minutes, below.</span></li>
+          <li><strong>Discovery call</strong><span>A short conversation about your objectives.</span></li>
+          <li><strong>Your plan</strong><span>Membership, Access Credits (AC), or both.</span></li>
+        </ol>
+      </div>
+
+      <form id="ra-form" class="form" action={LINKS.formEndpoint || undefined} method="post" novalidate>
+        {!LINKS.formEndpoint && <Pending block>Form destination not chosen yet. Submissions are not sent anywhere in this build.</Pending>}
+
+        <div class="row">
+          <label>Name <span class="req">*</span><input name="name" type="text" autocomplete="name" required /></label>
+          <label>Email <span class="req">*</span><input name="email" type="email" autocomplete="email" required /></label>
+        </div>
+        <div class="row">
+          <label>Organization <span class="req">*</span><input name="organization" type="text" autocomplete="organization" required /></label>
+          <label>Title <span class="req">*</span><input name="title" type="text" autocomplete="organization-title" required /></label>
+        </div>
+        <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" /></label>
+        <div class="row">
+          <label>I am a… <span class="req">*</span>
+            <select name="role" required>
+              <option value="">Select one</option>
+              {roles.map((r) => <option>{r}</option>)}
+            </select>
+          </label>
+          <label>Rough size of network
+            <select name="network_size">
+              <option value="">Select one</option>
+              {sizes.map((s) => <option>{s}</option>)}
+            </select>
+          </label>
+        </div>
+
+        <fieldset>
+          <legend>What interests you most</legend>
+          <div class="checks">
+            {interests.map((i) => (
+              <label class="pill"><input type="checkbox" name="interests" value={i} /><span>{i}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <label>Referred by<input name="referred_by" type="text" placeholder="Name of the member who referred you, if any" /></label>
+
+        <!-- Spam protection: hidden from people, bots tend to fill it -->
+        <div class="hp" aria-hidden="true"><label>Leave blank<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <input type="hidden" name="_subject" value={`New ${BRAND} access request`} />
+
+        <label class="consent">
+          <input type="checkbox" name="consent" required />
+          <span>I agree to be contacted by {BRAND} about my application. <span class="req">*</span></span>
+        </label>
+
+        <p class="error" id="ra-error" role="alert" hidden>Please fill in the required fields marked *.</p>
+        <button class="btn btn-primary" type="submit">Submit</button>
+      </form>
+
+      <div class="thanks" id="ra-thanks" hidden tabindex="-1">
+        <span class="kicker">Received</span>
+        <h2>Thank you. We'll be in touch.</h2>
+        {hasFollowUps ? (
+          <>
+            <p class="lead">While you wait, you can tell us a little more, or book a discovery call directly.</p>
+            <div class="ctas">
+              {LINKS.booking !== "#" && <a class="btn btn-primary" href={LINKS.booking}>Book a discovery call</a>}
+              {LINKS.survey !== "#" && <a class="btn btn-ghost" href={LINKS.survey}>Take the short survey</a>}
+            </div>
+          </>
+        ) : (
+          <p class="lead">We'll review your application and reach out to set up a short discovery conversation.</p>
+        )}
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .ra { display: grid; grid-template-columns: 1fr 1.15fr; gap: 72px; align-items: start; }
+  .intro { display: grid; gap: 24px; position: sticky; top: 120px; }
+  .intro h1 { font-size: clamp(34px, 4.4vw, 54px); }
+  .next { list-style: none; display: grid; gap: 2px; margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; background: var(--line); }
+  .next li { background: var(--bg-raised); padding: 16px 20px; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
+  .next strong { font-family: var(--font-display); font-weight: 500; }
+  .next span { color: var(--ink-muted); text-align: right; }
+
+  .form, .thanks { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 40px; display: grid; gap: 22px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  label { display: flex; flex-wrap: wrap; column-gap: 4px; row-gap: 8px; font-size: 14px; color: var(--ink-muted); }
+  .req { color: var(--accent); }
+  input[type="text"], input[type="email"], input[type="tel"], select {
+    font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; width: 100%;
+  }
+  input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  input:user-invalid, select:user-invalid { border-color: #e5484d; }
+  fieldset { border: none; display: grid; gap: 12px; }
+  legend { font-size: 14px; color: var(--ink-muted); margin-bottom: 10px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-flex; cursor: pointer; }
+  .pill input { position: absolute; opacity: 0; }
+  .pill span { padding: 9px 14px; border: 1px solid var(--line); border-radius: 100px; font-size: 13px; color: var(--ink-muted); transition: all .2s; }
+  .pill input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+  .pill input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .consent { display: flex; flex-wrap: nowrap; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--ink); }
+  .consent input { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; }
+  .hp { position: absolute; left: -9999px; }
+  .error { color: #e5484d; font-size: 14px; }
+  .form .btn { justify-self: start; }
+
+  @media (max-width: 900px) {
+    .ra { grid-template-columns: 1fr; gap: 40px; }
+    .intro { position: static; }
+    .row { grid-template-columns: 1fr; }
+    .form, .thanks { padding: 26px 20px; }
+  }
+</style>
+
+<script>
+  const form = document.getElementById("ra-form") as HTMLFormElement | null;
+  const thanks = document.getElementById("ra-thanks");
+  const error = document.getElementById("ra-error");
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      error!.textContent = "Please fill in the required fields marked *.";
+      error!.hidden = false;
+      (form.querySelector(":invalid") as HTMLElement | null)?.focus();
+      return;
+    }
+    error!.hidden = true;
+    const data = new FormData(form);
+    if (data.get("_gotcha")) return; // honeypot filled: drop silently
+    const endpoint = form.getAttribute("action");
+    if (endpoint) {
+      const button = form.querySelector("button[type=submit]") as HTMLButtonElement;
+      button.disabled = true;
+      button.textContent = "Sending…";
+      let ok = false;
+      try {
+        const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        ok = res.ok;
+      } catch {}
+      button.disabled = false;
+      button.textContent = "Submit";
+      if (!ok) {
+        error!.textContent = "Something went wrong sending your application. Please try again in a moment.";
+        error!.hidden = false;
+        return;
+      }
+    }
+    form.hidden = true;
+    thanks!.hidden = false;
+    thanks!.focus();
+  });
+</script>

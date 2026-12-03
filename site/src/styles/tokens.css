@@ -1,0 +1,38 @@
+/* Design tokens. Placeholder values until brand colors and fonts are final. */
+:root {
+  --bg: #060a14;
+  --bg-raised: #0b1120;
+  --bg-panel: rgba(16, 24, 44, 0.6);
+  --ink: #eef1f7;
+  --ink-muted: #8b95ab;
+  --line: rgba(190, 205, 235, 0.1);
+  --accent: #3d8bff;          /* electric blue */
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(61, 139, 255, 0.14);
+  --accent-glow: rgba(61, 139, 255, 0.45);
+  --shard: #dfe5f0;           /* silver-white */
+  --node: rgba(223, 229, 240, 0.55);
+  --pending: #e0b341;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius: 20px;
+  --radius-sm: 12px;
+  --max: 1200px;
+}
+
+:root[data-theme="light"] {
+  --bg: #f5f7fb;
+  --bg-raised: #ffffff;
+  --bg-panel: rgba(255, 255, 255, 0.8);
+  --ink: #0a1122;
+  --ink-muted: #586379;
+  --line: rgba(10, 17, 34, 0.1);
+  --accent: #1d5fe6;
+  --accent-soft: rgba(29, 95, 230, 0.08);
+  --accent-glow: rgba(29, 95, 230, 0.25);
+  --shard: #6c7890;
+  --node: rgba(10, 17, 34, 0.35);
+  --pending: #a67a00;
+}

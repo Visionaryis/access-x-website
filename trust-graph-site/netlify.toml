@@ -1,0 +1,5 @@
+# Netlify settings for the standalone Trust Graph site (plain HTML, no build step).
+# In Netlify, set "Base directory" to the folder holding this file.
+[build]
+  publish = "."
+  command = ""

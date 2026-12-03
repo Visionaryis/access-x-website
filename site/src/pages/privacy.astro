@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Pending from "../components/Pending.astro";
+import { BRAND } from "../config/site";
+
+const sections = [
+  "Who we are",
+  "What we collect",
+  "How we use it",
+  "Referred contacts and consent",
+  "Sharing with partners",
+  "Retention",
+  "Your rights",
+  "Contact",
+];
+---
+<Base title="Privacy Policy" description={`How ${BRAND} collects, uses and protects personal information.`}>
+  <PageHero kicker="Legal" title="Privacy Policy">
+    <Pending>Policy text to be supplied by counsel</Pending>
+  </PageHero>
+  <section class="tight">
+    <div class="wrap prose">
+      {sections.map((s) => (
+        <>
+          <h3>{s}</h3>
+          <p class="muted">To come.</p>
+        </>
+      ))}
+    </div>
+  </section>
+</Base>

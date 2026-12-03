@@ -1,0 +1,68 @@
+---
+import { BRAND, NAV } from "../config/site";
+
+const path = Astro.url.pathname.replace(/\.html$/, "").replace(/\/$/, "");
+---
+<header class="site-header">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a href="/" class="logo" aria-label={`${BRAND} home`}>
+        <img src="/brand/access-x-wordmark-on-dark.svg" alt={BRAND} class="logo-img on-dark" width="130" height="49" />
+        <img src="/brand/access-x-wordmark-on-light.svg" alt="" aria-hidden="true" class="logo-img on-light" width="130" height="49" />
+      </a>
+      <div class="nav-links" id="nav-links">
+        {NAV.map((item) => (
+          <a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>
+        ))}
+        <a href="/request-access" class="mobile-only">Request Access</a>
+      </div>
+      <div class="nav-right">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark mode">◐</button>
+        <a href="/request-access" class="btn btn-primary desktop-only">Request Access</a>
+        <button class="icon-btn mobile-only" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: fixed; inset: 0 0 auto 0; z-index: 10; padding: 16px 0; }
+  nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--bg-panel); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 100px; padding: 8px 8px 8px 20px; position: relative; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  /* Official logo artwork from the logo pack. One file per theme. */
+  .logo-img { height: 50px; width: auto; margin: -5px 0; }
+  .on-light { display: none; }
+  :global(:root[data-theme="light"]) .on-dark { display: none; }
+  :global(:root[data-theme="light"]) .on-light { display: block; }
+  .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--ink-muted); }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); }
+  .nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+  .nav-right { display: flex; gap: 8px; align-items: center; }
+  .nav-right .btn { padding: 10px 20px; font-size: 13px; }
+  .icon-btn { background: none; border: 1px solid var(--line); color: var(--ink-muted); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 15px; }
+  .mobile-only { display: none; }
+
+  @media (max-width: 1000px) {
+    .desktop-only { display: none; }
+    .mobile-only { display: inline-grid; place-items: center; }
+    .nav-links { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 14px 16px; border-radius: 10px; font-size: 16px; }
+    .nav-links a.mobile-only { display: block; color: var(--accent); }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  document.getElementById("theme-toggle")?.addEventListener("click", () => {
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch {}
+  });
+  const menu = document.getElementById("menu-toggle");
+  const links = document.getElementById("nav-links");
+  menu?.addEventListener("click", () => {
+    const open = links?.classList.toggle("open") ?? false;
+    menu.setAttribute("aria-expanded", String(open));
+  });
+</script>

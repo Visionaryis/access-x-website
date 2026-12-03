@@ -1,0 +1,100 @@
+---
+// Network of networks: member clusters that reach each other only through
+// the hub and the human trust layer around it. Animates only while visible.
+interface Props {
+  layout?: "hero" | "center";
+  clusters?: number;
+  class?: string;
+}
+const { layout = "hero", clusters = 6, class: className } = Astro.props;
+---
+<canvas class:list={["net", className]} data-net data-layout={layout} data-clusters={clusters} aria-hidden="true"></canvas>
+
+<style>
+  .net { width: 100%; height: 100%; display: block; }
+</style>
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  type Node = { x: number; y: number; r: number };
+  type Cluster = { x: number; y: number; nodes: Node[] };
+
+  document.querySelectorAll<HTMLCanvasElement>("canvas[data-net]").forEach((canvas) => {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const layout = canvas.dataset.layout;
+    const n = Number(canvas.dataset.clusters) || 6;
+    let W = 0, H = 0, t = 0, visible = false, running = false;
+    let hub = { x: 0, y: 0 };
+    let clusters: Cluster[] = [];
+
+    function build() {
+      const dpr = window.devicePixelRatio || 1;
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const narrow = W < 900;
+      if (layout === "center") hub = { x: W / 2, y: H / 2 };
+      else hub = { x: narrow ? W * 0.5 : W * 0.7, y: narrow ? H * 0.28 : H * 0.5 };
+      const R = Math.min(W, H) * (layout === "center" ? 0.36 : narrow ? 0.28 : 0.34);
+      clusters = [];
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+        const c: Cluster = { x: hub.x + Math.cos(a) * R, y: hub.y + Math.sin(a) * R, nodes: [] };
+        const k = 7 + (i % 3) * 2;
+        for (let j = 0; j < k; j++) {
+          const b = Math.random() * Math.PI * 2, d = 14 + Math.random() * R * 0.28;
+          c.nodes.push({ x: c.x + Math.cos(b) * d, y: c.y + Math.sin(b) * d, r: 1.2 + Math.random() * 1.8 });
+        }
+        clusters.push(c);
+      }
+    }
+
+    function draw() {
+      const accent = css("--accent"), node = css("--node"), line = css("--line");
+      ctx!.clearRect(0, 0, W, H);
+      const active = Math.floor(t / 180) % clusters.length;
+      const p = (t % 180) / 180;
+
+      clusters.forEach((c, i) => {
+        ctx!.strokeStyle = line; ctx!.lineWidth = 1;
+        c.nodes.forEach((nd) => { ctx!.beginPath(); ctx!.moveTo(c.x, c.y); ctx!.lineTo(nd.x, nd.y); ctx!.stroke(); });
+        ctx!.beginPath(); ctx!.moveTo(c.x, c.y); ctx!.lineTo(hub.x, hub.y);
+        ctx!.strokeStyle = i === active ? accent : line;
+        ctx!.globalAlpha = i === active ? 0.6 : 1; ctx!.stroke(); ctx!.globalAlpha = 1;
+        c.nodes.forEach((nd) => { ctx!.fillStyle = node; ctx!.beginPath(); ctx!.arc(nd.x, nd.y, nd.r, 0, 7); ctx!.fill(); });
+        ctx!.fillStyle = i === active ? accent : node; ctx!.beginPath(); ctx!.arc(c.x, c.y, 4, 0, 7); ctx!.fill();
+        if (i === active && !reduce) {
+          const e = p < 0.5 ? p * 2 : 2 - p * 2;
+          ctx!.fillStyle = accent; ctx!.beginPath();
+          ctx!.arc(c.x + (hub.x - c.x) * e, c.y + (hub.y - c.y) * e, 3, 0, 7); ctx!.fill();
+        }
+      });
+
+      // Human trust layer ring and hub
+      ctx!.strokeStyle = accent; ctx!.globalAlpha = 0.35; ctx!.setLineDash([3, 6]);
+      ctx!.beginPath(); ctx!.arc(hub.x, hub.y, 34 + Math.sin(t / 50) * 2, 0, 7); ctx!.stroke();
+      ctx!.setLineDash([]); ctx!.globalAlpha = 1;
+      const g = ctx!.createRadialGradient(hub.x, hub.y, 0, hub.x, hub.y, 60);
+      g.addColorStop(0, css("--accent-glow")); g.addColorStop(1, "transparent");
+      ctx!.fillStyle = g; ctx!.beginPath(); ctx!.arc(hub.x, hub.y, 60, 0, 7); ctx!.fill();
+      ctx!.fillStyle = accent; ctx!.beginPath(); ctx!.arc(hub.x, hub.y, 7, 0, 7); ctx!.fill();
+      t++;
+    }
+
+    function loop() {
+      if (!visible || reduce) { running = false; return; }
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    build(); draw();
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !running && !reduce) { running = true; loop(); }
+    }).observe(canvas);
+    addEventListener("resize", () => { build(); draw(); });
+  });
+</script>

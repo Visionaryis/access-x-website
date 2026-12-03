@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 536" role="img" aria-label="Line diagram of a trust graph: one-way weighted arrows between five nodes">
+  <defs>
+    <marker id="rb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4fd8"/></marker>
+    <marker id="rk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b0f1a"/></marker>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#eef0f4"/></pattern>
+  </defs>
+  <rect width="600" height="536" fill="#fff"/>
+  <rect width="600" height="536" fill="url(#grid)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M300 270 L 462 134" stroke="#1d4fd8" stroke-width="3.5" marker-end="url(#rb)"/>
+    <path d="M300 270 L 140 152" stroke="#0b0f1a" stroke-width="2" marker-end="url(#rk)"/>
+    <path d="M300 270 L 446 404" stroke="#0b0f1a" stroke-width="1.4" marker-end="url(#rk)"/>
+    <path d="M300 270 L 160 408" stroke="#0b0f1a" stroke-width="1" stroke-dasharray="4 5" marker-end="url(#rk)"/>
+    <path d="M146 136 L 450 118" stroke="#0b0f1a" stroke-width="1" marker-end="url(#rk)"/>
+    <path d="M478 148 L 466 390" stroke="#0b0f1a" stroke-width="1" marker-end="url(#rk)"/>
+  </g>
+  <g font-family="Georgia, serif" font-size="17" fill="#0b0f1a">
+    <text x="392" y="190" fill="#1d4fd8">0.85 climate</text>
+    <text x="156" y="226">0.62 AI infra</text>
+    <text x="388" y="352">0.41 hiring</text>
+    <text x="146" y="348" fill="#4a5468">0.08 new</text>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <circle cx="300" cy="270" r="26" fill="#0b0f1a"/><text x="300" y="276" font-weight="600" font-size="15" fill="#fff">A</text>
+    <circle cx="476" cy="122" r="18" fill="#fff" stroke="#1d4fd8" stroke-width="2.5"/><text x="476" y="128" font-size="14" fill="#1d4fd8">B</text>
+    <circle cx="130" cy="140" r="16" fill="#fff" stroke="#0b0f1a" stroke-width="2"/><text x="130" y="145" font-size="13" fill="#0b0f1a">C</text>
+    <circle cx="458" cy="414" r="14" fill="#fff" stroke="#0b0f1a" stroke-width="2"/><text x="458" y="419" font-size="12" fill="#0b0f1a">D</text>
+    <circle cx="152" cy="416" r="11" fill="#fff" stroke="#8a93a6" stroke-width="1.5" stroke-dasharray="3 3"/>
+  </g>
+</svg>

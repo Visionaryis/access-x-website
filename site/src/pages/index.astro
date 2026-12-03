@@ -1,0 +1,211 @@
+---
+import Base from "../layouts/Base.astro";
+import NetworkCanvas from "../components/NetworkCanvas.astro";
+import Closing from "../components/Closing.astro";
+import Enablement from "../components/Enablement.astro";
+import { BRAND, TAGLINE, PARENT } from "../config/site";
+
+// Source: page 1 of the Access-X overview. Order follows Access. Connect. Transact.
+const SYSTEM = [
+  {
+    phase: "Access",
+    img: "system-rcm",
+    alt: "Scattered contacts flowing into one organized database",
+    title: "Relationship Capital Management",
+    body: "Agentic AI, with human review, turns scattered contacts into one working CRM that stays current.",
+  },
+  {
+    phase: "Connect",
+    img: "system-matching",
+    alt: "A network of people feeding a ranked list of matches",
+    title: "Matching engine",
+    body: "Scores and ranks relationships on data and fit, so the right introduction comes up.",
+  },
+  {
+    phase: "Connect",
+    img: "system-meetings",
+    alt: "Two people meeting at a table, with a calendar of scheduled meetings",
+    title: "Arranged Meetings",
+    body: "Double opt-in introductions, inside your own network or across partner networks.",
+  },
+  {
+    phase: "Transact",
+    img: "system-ledger",
+    alt: "A central ledger connected to several separate networks",
+    title: "Relationship ledger",
+    body: `Draws matches from other networks on ${BRAND} and records each one in Access Credits.`,
+  },
+];
+---
+<Base>
+  <!-- 1. Hero -->
+  <div class="hero">
+    <NetworkCanvas layout="hero" class="hero-net" />
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="tag-row">{TAGLINE.map((w) => <span>{w}</span>)}</div>
+        <h1>Your relationships are your most valuable capital. {BRAND} puts them to work.</h1>
+        <p class="lead">Relationship Capital Management and arranged meetings, within your own network and across a network of networks.</p>
+        <div class="ctas">
+          <a href="/request-access" class="btn btn-primary">Request Access</a>
+          <a href="/how-it-works" class="btn btn-ghost">How It Works</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Problem -->
+  <section>
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="kicker">The problem</span>
+        <h2 style="margin:20px 0 22px">A lifetime of relationships, locked up.</h2>
+        <p class="muted" style="font-size:18px">The people who matter most to your business live in scattered inboxes, phones and spreadsheets. Follow-ups slip, introductions go unmade, and the value of a lifetime of relationships stays locked up.</p>
+      </div>
+      <div class="scatter" data-observe aria-hidden="true">
+        <span class="chip" style="left:8%;top:12%">Email inbox</span>
+        <span class="chip lost" style="left:48%;top:8%">Follow-up, 3 weeks late</span>
+        <span class="chip" style="left:62%;top:30%">LinkedIn</span>
+        <span class="chip" style="left:12%;top:38%">Phone contacts</span>
+        <span class="chip lost" style="left:40%;top:52%">Intro never made</span>
+        <span class="chip" style="left:6%;top:66%">Spreadsheet_v4</span>
+        <span class="chip" style="left:58%;top:72%">WhatsApp</span>
+        <span class="chip" style="left:28%;top:84%">Business cards</span>
+        <div class="merged"><small>One relationship map</small><strong>Merged · Enriched · Prioritized</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The system: four parts, with optional enablement from the parent brand -->
+  <section id="system">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="kicker">The system</span>
+          <h2 style="margin-top:20px">Four parts, working as one.</h2>
+        </div>
+        <p class="muted">Your relationships are organized first. The right matches come next. Meetings are arranged within your network or across a network of networks, and every connection is recorded.</p>
+      </div>
+
+      <ol class="flow reveal" data-observe>
+        {SYSTEM.map((part, i) => (
+          <li class="part" style={`--i:${i}`}>
+            <img src={`/overview/${part.img}.jpg`} alt={part.alt} class="art" loading="lazy" />
+            <div class="part-top">
+              <span class="idx">0{i + 1}</span>
+              <span class="phase">{part.phase}</span>
+            </div>
+            <h3>{part.title}</h3>
+            <p>{part.body}</p>
+          </li>
+        ))}
+      </ol>
+
+      <Enablement />
+    </div>
+  </section>
+
+  <!-- 6. Human trust -->
+  <section class="band">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="kicker">Human trust, machine scale</span>
+        <h2 style="margin:20px 0 22px">More automated every year. Trust stays human.</h2>
+        <p class="muted" style="font-size:18px">Each year {BRAND} automates more and gets more intelligent. The decisions that depend on trust, such as who meets whom, stay with people.</p>
+      </div>
+      <div class="layers reveal">
+        <div class="layer"><span>Reminders and follow-ups</span><span>Agents</span></div>
+        <div class="layer"><span>Enrichment and scoring</span><span>Agents</span></div>
+        <div class="layer"><span>Drafting outreach</span><span>Agents, member-approved</span></div>
+        <div class="layer"><span>Surfacing matches across networks</span><span>Next</span></div>
+        <div class="layer human"><span>Who meets whom</span><span>People</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Two ways to join -->
+  <section>
+    <div class="wrap">
+      <div class="reveal" style="max-width:640px">
+        <span class="kicker">Two ways to join</span>
+        <h2 style="margin-top:20px">Pay for membership, or earn it through your network.</h2>
+      </div>
+      <div class="grid-2" style="margin-top:56px">
+        <div class="card reveal">
+          <h3>Membership</h3>
+          <p>A monthly plan scaled to your network and the support you need.</p>
+          <ul>
+            <li>Full CRM and agentic layer</li>
+            <li>Optional human support</li>
+            <li>Optional enablement from {PARENT.name}</li>
+          </ul>
+        </div>
+        <div class="card accent reveal">
+          <h3>Access Credits (AC)</h3>
+          <p>Refer relationships into the network and earn your way to a lower fee, or beyond it.</p>
+          <ul>
+            <li>Referrals made from inside your CRM</li>
+            <li>Credits reduce your monthly fee</li>
+            <li>Surplus credits open access beyond your own network</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note reveal" style="margin-top:24px;text-align:center">Most members combine both: they start on a paid plan and lower it as their referrals grow.</p>
+    </div>
+  </section>
+
+  <!-- 8. Closing -->
+  <Closing headline="Bring your network.<br>Gain access to many more." />
+</Base>
+
+<style>
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; padding: 140px 0 90px; }
+  .hero :global(.hero-net) { position: absolute; inset: 0; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 18%, transparent 70%), linear-gradient(0deg, var(--bg), transparent 30%); pointer-events: none; }
+  .hero-inner { position: relative; z-index: 2; max-width: 640px; display: grid; gap: 26px; }
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag-row span { font-family: var(--font-display); font-size: 13px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; padding: 7px 14px; border: 1px solid var(--line); border-radius: 100px; background: var(--bg-panel); }
+  .tag-row span:first-child { border-color: var(--accent); color: var(--accent); }
+
+  .scatter { position: relative; aspect-ratio: 1.15; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); overflow: hidden; }
+  .chip { position: absolute; font-size: 13px; padding: 8px 14px; border-radius: 100px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-muted); white-space: nowrap; transition: all 1.4s cubic-bezier(.2,.7,.1,1); }
+  .chip.lost { opacity: .45; text-decoration: line-through; text-decoration-color: var(--accent); }
+  .scatter:global(.in) .chip { transition-delay: 1.4s; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) scale(.6); opacity: 0; }
+  .merged { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.8); opacity: 0; transition: all 1s 2.5s; text-align: center; padding: 22px 26px; border-radius: 16px; border: 1px solid var(--accent); background: var(--accent-soft); min-width: 220px; }
+  .scatter:global(.in) .merged { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .merged strong { display: block; font-family: var(--font-display); font-weight: 500; font-size: 17px; color: var(--ink); }
+  .merged small { color: var(--ink-muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+
+  /* Four-part system flow */
+  .flow { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; position: relative; }
+  .part { position: relative; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); padding: 14px 14px 30px; display: grid; gap: 14px; align-content: start; opacity: .35; transition: opacity .8s ease, border-color .8s ease; transition-delay: calc(var(--i) * .35s); }
+  .flow:global(.in) .part { opacity: 1; }
+  .flow:global(.in) .part { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .part:not(:last-child)::after { content: "↔"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); width: 20px; text-align: center; color: var(--accent); font-size: 18px; }
+  .part > :not(img) { padding: 0 12px; }
+  .part img { margin-bottom: 8px; aspect-ratio: 1.6; object-fit: contain; }
+  .part-top { display: flex; justify-content: space-between; align-items: center; }
+  .part .idx { font-family: var(--font-display); font-size: 13px; color: var(--ink-muted); }
+  .part .phase { font-family: var(--font-display); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+  .part h3 { font-size: 21px; }
+  .part p { color: var(--ink-muted); font-size: 15px; }
+
+  @media (max-width: 1000px) {
+    .flow { grid-template-columns: 1fr 1fr; }
+    .part:nth-child(2)::after { display: none; }
+  }
+  @media (max-width: 640px) {
+    .flow { grid-template-columns: 1fr; gap: 26px; }
+    .part::after { right: auto !important; left: 50% !important; top: auto !important; bottom: -24px; transform: translateX(-50%) rotate(90deg) !important; display: block !important; }
+    .part:last-child::after { display: none !important; }
+  }
+
+  @media (max-width: 900px) {
+    .hero::after { background: linear-gradient(0deg, var(--bg) 35%, transparent 90%); }
+    .hero :global(.hero-net) { opacity: .45; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .chip { display: none; }
+    .merged { opacity: 1; transform: translate(-50%, -50%); }
+  }
+</style>

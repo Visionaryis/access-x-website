@@ -1,0 +1,21 @@
+# Netlify build settings for access-x.com (Astro static site).
+# In Netlify, set "Base directory" to the folder holding this file.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# The Trust Graph lives on its own site. Send the old page there.
+[[redirects]]
+  from = "/trust-graph"
+  to = "https://trustgraph.access-x.com"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/trust-graph.html"
+  to = "https://trustgraph.access-x.com"
+  status = 301
+  force = true

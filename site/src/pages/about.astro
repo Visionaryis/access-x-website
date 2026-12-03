@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Pending from "../components/Pending.astro";
+import Closing from "../components/Closing.astro";
+import { BRAND } from "../config/site";
+---
+<Base title="About" description={`The mission and team behind ${BRAND}: relationship capital management with a human trust layer.`}>
+  <PageHero
+    kicker="About"
+    title="Trust between people is still curated by people."
+    lead={`AI and automation will keep doing more of the work. ${BRAND} adds intelligence and automation without removing the human trust layer.`}
+  />
+
+  <section class="tight">
+    <div class="wrap split top">
+      <div class="reveal stack">
+        <span class="kicker">Mission</span>
+        <h2>Turn relationships into a managed, working asset.</h2>
+      </div>
+      <div class="prose reveal">
+        <p>{BRAND} turns a member's relationships into a managed, working asset, then opens trusted access to new relationships across a network of networks.</p>
+        <p>We work with principals, family offices and private wealth relationships; founders, executives and operators who run on relationships; investors, fund managers and capital allocators; and network operators who bring their whole community.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="reveal" style="max-width:640px">
+        <span class="kicker">Founding team</span>
+        <h2 style="margin-top:20px">The people behind {BRAND}.</h2>
+      </div>
+      <div class="grid-3" style="margin-top:48px">
+        {[1, 2, 3].map(() => (
+          <div class="card reveal">
+            <div class="headshot" aria-hidden="true"></div>
+            <Pending>Name, role and bio pending approval</Pending>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split top">
+      <div class="reveal stack">
+        <span class="kicker">Regions served</span>
+        <h2>Where we work.</h2>
+      </div>
+      <div class="reveal">
+        <Pending block>Regions served are not set in the brief yet. Add them here once confirmed.</Pending>
+      </div>
+    </div>
+  </section>
+
+  <Closing headline="Bring your network.<br>Gain access to many more." />
+</Base>
+
+<style>
+  .headshot { aspect-ratio: 1; border-radius: 14px; border: 1px dashed var(--line); background: radial-gradient(circle at 50% 40%, var(--accent-soft), transparent 70%); }
+</style>

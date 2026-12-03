@@ -1,0 +1,35 @@
+---
+import { BRAND, DISCLAIMER, LINKS, TAGLINE, PARENT } from "../config/site";
+import Pending from "./Pending.astro";
+
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-links">
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms</a>
+        {LINKS.contactEmail
+          ? <a href={`mailto:${LINKS.contactEmail}`}>Contact</a>
+          : <a href="/request-access">Contact</a>}
+        {LINKS.linkedin !== "#"
+          ? <a href={LINKS.linkedin} rel="noopener" target="_blank">LinkedIn</a>
+          : <span>LinkedIn <Pending>URL pending</Pending></span>}
+      </div>
+      <span class="tag">{TAGLINE.join(" ")}</span>
+    </div>
+    <p class="disclaimer">{DISCLAIMER}</p>
+    <p class="copyright">© {year} {BRAND}, from <a href={PARENT.url} rel="noopener" target="_blank">{PARENT.name}</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); padding: 56px 0 36px; font-size: 14px; color: var(--ink-muted); }
+  .foot-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .foot-links { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
+  .foot-links a:hover { color: var(--ink); }
+  .tag { font-family: var(--font-display); letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
+  .disclaimer { font-size: 12px; line-height: 1.7; max-width: 900px; padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px; }
+  .copyright { margin-top: 20px; font-size: 12px; }
+</style>

@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import NetworkCanvas from "../components/NetworkCanvas.astro";
+import Closing from "../components/Closing.astro";
+import { BRAND } from "../config/site";
+---
+<Base title="The Network" description={`${BRAND} links trusted networks through a human trust layer, so the right person in one circle can reach the right person in another.`}>
+  <PageHero
+    kicker="The network"
+    title="One trusted network opens many others."
+    lead="People, not algorithms alone, decide who meets whom."
+  />
+
+  <section class="tight">
+    <div class="wrap split">
+      <div class="reveal stack">
+        <span class="kicker">A network of networks</span>
+        <h2>A trusted path, not a cold message.</h2>
+        <p class="lead">Every member brings a network. {BRAND} links them, so a member in one circle can reach the right person in another, through a trusted path rather than a cold message.</p>
+      </div>
+      <figure class="diagram reveal">
+        <NetworkCanvas layout="center" />
+        <figcaption>No network connects to another directly. Every path runs through the {BRAND} hub and the human trust layer around it.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="reveal" style="max-width:720px">
+        <span class="kicker">The human trust layer</span>
+        <h2 style="margin:20px 0 22px">A real person stands behind each connection.</h2>
+        <p class="lead">Introductions are curated. Trust passes from one network to the next because someone who knows both sides vouches for it.</p>
+      </div>
+      <div class="grid-3" style="margin-top:56px">
+        <div class="card reveal">
+          <span class="idx">01</span>
+          <h3>Members opt in</h3>
+          <p>No one is introduced without agreeing to it, and referred contacts opt in before they join the network.</p>
+        </div>
+        <div class="card reveal">
+          <span class="idx">02</span>
+          <h3>Relationships are vetted</h3>
+          <p>Each relationship that enters the network is reviewed before it becomes part of a path between circles.</p>
+        </div>
+        <div class="card accent reveal">
+          <span class="idx">03</span>
+          <h3>A person makes the introduction</h3>
+          <p>Every introduction goes through someone who knows both sides, so the trust behind it is real.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split top">
+      <div class="reveal stack">
+        <span class="kicker">Where the system is going</span>
+        <h2>More automated every year. The final step stays human.</h2>
+        <p class="lead">The direction is more automation and more intelligence every year. The step that depends on trust does not change hands.</p>
+      </div>
+      <div class="layers reveal">
+        <div class="layer"><span>Reminders, enrichment and drafting</span><span>Today: agents</span></div>
+        <div class="layer"><span>Surfacing matches across networks</span><span>Next: agents</span></div>
+        <div class="layer"><span>Preparing introductions</span><span>Next: agents</span></div>
+        <div class="layer human"><span>Deciding who meets whom</span><span>Always: people</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="operators">
+    <div class="wrap split">
+      <div class="reveal stack">
+        <span class="kicker">For network operators</span>
+        <h2>Plug your whole network in.</h2>
+        <p class="lead">Communities, incubators and associations can join {BRAND} as partners. Your members gain trusted paths into other networks, and every relationship they bring is attributed.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Who partners with us</h3>
+        <ul>
+          <li>Communities and member clubs</li>
+          <li>Incubators and accelerators</li>
+          <li>Industry and professional associations</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Closing headline="Bring your network." button="Request Access" />
+</Base>
+
+<style>
+  .diagram { aspect-ratio: 1; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-raised); overflow: hidden; display: grid; grid-template-rows: 1fr auto; }
+  .diagram :global(canvas) { min-height: 0; }
+  figcaption { font-size: 13px; color: var(--ink-muted); padding: 16px 20px; border-top: 1px solid var(--line); }
+</style>

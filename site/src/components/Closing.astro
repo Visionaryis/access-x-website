@@ -1,0 +1,14 @@
+---
+interface Props {
+  headline: string;
+  button?: string;
+  href?: string;
+}
+const { headline, button = "Request Access", href = "/request-access" } = Astro.props;
+---
+<section class="closing">
+  <div class="wrap reveal">
+    <h2 set:html={headline} />
+    <a href={href} class="btn btn-primary">{button}</a>
+  </div>
+</section>

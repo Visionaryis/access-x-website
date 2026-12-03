@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The model | Trust Graph</title>
+<meta name="description" content="How attention decides which words matter, and how the Trust Graph's seven-weight scoring model decides which people, sources and agents matter.">
+<meta property="og:title" content="The model | Trust Graph">
+<meta property="og:description" content="How attention decides which words matter, and how the Trust Graph's seven-weight scoring model decides which people, sources and agents matter.">
+<meta name="theme-color" content="#1f5ae6">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<section class="blue-top">
+<header class="w bar">
+<a href="index.html" class="mark">Trust Graph<small>an Access-X lab</small></a>
+<nav class="nav" aria-label="Main"><a href="data.html">The data</a><a href="model.html" aria-current="page">The model</a><a href="lab.html">The lab</a><a href="research.html">Research</a><a href="applications.html">Applications</a></nav>
+<a href="white-paper.html" class="b b-ink b-sm">Request the paper</a>
+</header>
+<div class="w page-head">
+<p class="kick"><b>3–4</b>How AI weighs relevance · The scoring model</p>
+<h1>Attention, applied to trust.</h1>
+<p class="sub">Inside a model, attention decides which words matter. Across a network, the Trust Graph decides which sources matter, and on what.</p>
+</div>
+</section>
+<main id="main">
+<section id="attention" class="paper first">
+<div class="w s">
+<p class="slab"><span class="nl">3</span>How AI weighs relevance</p>
+<div class="sbody">
+<h2>Attention decides which words matter. The Trust Graph decides which sources matter.</h2>
+<div class="pair">
+<div><p class="pl">Inside a model</p><p class="say">The <mark>animal</mark> didn't cross the <span class="dim">street</span> because <span class="blue">it</span> was too tired.</p></div>
+<div><p class="pl">Across a network</p><p class="say">For <span class="blue">this climate deal</span>, route first to the <mark>proven operator</mark>, not the <span class="dim">loudest account</span>.</p></div>
+</div>
+<p class="small">Attention scores each word against the others and normalizes with a softmax. The Trust Graph does the same for people, institutions and agents, on a given topic.</p>
+</div>
+</div>
+</section>
+
+<section id="model" class="paper">
+<div class="w s">
+<p class="slab"><span class="nl">4</span>The scoring model</p>
+<div class="sbody">
+<h2>Every connection is scored for the situation in front of it.</h2>
+<p class="lead">Seven weights pass through a softmax, the same normalizing step attention uses. Like attention heads, each kind of network learns its own balance.</p>
+<p class="formula">Weight = softmax( <span>Trust + Caliber + Propensity + Retention + Referral Yield + Affinity + Surge Capacity</span> )</p>
+<figure class="fig">
+<div class="g2" id="explorer">
+<div class="col">
+<div role="group" aria-label="Network type" class="tabs">
+<button type="button" class="tab on" aria-pressed="true" data-i="0">Investor communities</button>
+<button type="button" class="tab" aria-pressed="false" data-i="1">Affinity networks</button>
+<button type="button" class="tab" aria-pressed="false" data-i="2">Cause communities</button>
+<button type="button" class="tab" aria-pressed="false" data-i="3">Crisis readiness</button>
+</div>
+<div class="leadbox" aria-live="polite"><strong id="mx-lead">Caliber and Trust lead</strong><span id="mx-note">Track record in the sector and follow-through matter most; readiness to act decides the order of access.</span></div>
+<div class="bars">
+<div class="wrow"><span class="wn">Trust</span><span class="track"><span class="fill" data-k="0" style="width:73%"></span></span><span class="pct" data-k="0">22%</span></div>
+<div class="wrow"><span class="wn">Caliber</span><span class="track"><span class="fill" data-k="1" style="width:80%"></span></span><span class="pct" data-k="1">24%</span></div>
+<div class="wrow"><span class="wn">Propensity</span><span class="track"><span class="fill" data-k="2" style="width:60%"></span></span><span class="pct" data-k="2">18%</span></div>
+<div class="wrow"><span class="wn">Retention</span><span class="track"><span class="fill" data-k="3" style="width:47%"></span></span><span class="pct" data-k="3">14%</span></div>
+<div class="wrow"><span class="wn">Referral Yield</span><span class="track"><span class="fill" data-k="4" style="width:33%"></span></span><span class="pct" data-k="4">10%</span></div>
+<div class="wrow"><span class="wn">Affinity</span><span class="track"><span class="fill" data-k="5" style="width:27%"></span></span><span class="pct" data-k="5">8%</span></div>
+<div class="wrow"><span class="wn">Surge Capacity</span><span class="track"><span class="fill" data-k="6" style="width:13%"></span></span><span class="pct" data-k="6">4%</span></div>
+</div>
+</div>
+<dl class="defs">
+<div><dt>Trust</dt><dd>How much A credits B, on a specific topic</dd><dd class="d2">Built through recorded outcomes; cut after disputes</dd></div>
+<div><dt>Caliber</dt><dd>Competence in the field: track record and expertise</dd><dd class="d2">Ratings counted by each reviewer's own trust; fades slowly</dd></div>
+<div><dt>Propensity</dt><dd>Readiness to act now: speed, capacity, recent activity</dd><dd class="d2">Fades fast, so inactive participants step back</dd></div>
+<div><dt>Retention</dt><dd>Keeping relationships in the network</dd><dd class="d2">Rises with repeat activity; applied gradually, with appeal</dd></div>
+<div><dt>Referral Yield</dt><dd>New, high-quality participants brought in</dd><dd class="d2">Rises with conversions, especially across networks</dd></div>
+<div><dt>Affinity</dt><dd>Shared institution, community or cause</dd><dd class="d2">High at first for cold start; fades as track record builds</dd></div>
+<div><dt>Surge Capacity</dt><dd>Spare capacity when a crisis hits</dd><dd class="d2">Monitored continuously in normal times</dd></div>
+</dl>
+</div>
+<figcaption><strong>Figure 3.</strong> The balance of the seven weights by kind of network. Illustrative, not measured values. Compliance checks sit outside the mix as a hard filter: a participant who doesn't pass them is never routed.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+</main>
+<nav class="w next" aria-label="Next page"><a href="lab.html"><span><small>Next</small><br><strong>5 · The lab architecture</strong></span><span class="arrow" aria-hidden="true">→</span></a></nav>
+<footer class="site-foot">
+<div class="w">
+<div class="foot-top">
+<span class="foot-mark">Trust Graph <span style="font: 400 13px Inter, sans-serif; color: #a3acbf">· an Access-X lab</span></span>
+<div class="foot-links"><a href="white-paper.html">White paper</a><a href="https://access-x.com">Access-X</a><a href="https://access-x.com/privacy">Privacy Policy</a><a href="https://access-x.com/terms">Terms</a></div>
+</div>
+<p>Access-X is a relationship capital management platform and membership network. Access-X is not a registered broker-dealer or investment adviser and does not offer, sell or recommend securities. Any securities transactions are conducted solely through properly licensed third parties. Nothing on this site is an offer to sell or a solicitation of an offer to buy any security.</p>
+<p>© 2026 Access-X, from <a href="https://visionary.is" rel="noopener">Visionary</a></p>
+</div>
+</footer>
+<script src="js/site.js" defer></script>
+</body>
+</html>
+

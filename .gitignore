@@ -1,0 +1,13 @@
+# Only the two websites go to GitHub. Internal files stay on this Mac.
+/Access-X Website Brief.docx
+/Access-X-site/
+/Access-X-site.zip
+/examples/
+/CLAUDE.md
+/.claude/
+
+# Build output and dependencies
+node_modules/
+dist/
+.astro/
+.DS_Store
