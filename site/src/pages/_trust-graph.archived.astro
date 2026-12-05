@@ -1,0 +1,632 @@
+---
+import Base from "../layouts/Base.astro";
+import Pending from "../components/Pending.astro";
+import { BRAND, LINKS } from "../config/site";
+
+// Trust Graph section (Dec 2026). Look: Style B "Research Lab" body (white paper layout, serif headings,
+// thin rules, numbered sections, captioned figures) with the Style D "Electric Poster" opening screen
+// and a near-black band. Focus is the data and the frontier AI; Access-X is a sub-mention.
+// Positioning: the Access-X Trust Graph is the underlying dataset. Access-X is the frontier lab, the compiler
+// of that dataset and the incubator of applications built on it. Visionary stays an optional consultancy.
+// Copy follows ../../CLAUDE.md: no fee mechanics, pricing, track record or partner names.
+
+const NAV = [
+  { href: "#data", label: "The data" },
+  { href: "#attention", label: "How AI weighs" },
+  { href: "#model", label: "The model" },
+  { href: "#lab", label: "The lab" },
+  { href: "#research", label: "Research" },
+  { href: "#apps", label: "Applications" },
+];
+
+const CONTENTS = [
+  { n: "1", href: "#problem", t: "Counts vs. weighs", b: "Why the open web is the wrong foundation." },
+  { n: "2", href: "#data", t: "The data", b: "One-way, weighted, topic-specific trust, verified by outcomes." },
+  { n: "3", href: "#attention", t: "How AI weighs relevance", b: "Attention, and where the analogy to trust holds." },
+  { n: "4", href: "#model", t: "The scoring model", b: "Seven weights, a softmax, a balance per network." },
+  { n: "5", href: "#lab", t: "The lab architecture", b: "Trust-weighted data, trust-routed agents, believable evaluations." },
+  { n: "6", href: "#research", t: "Research program", b: "Five areas, from theory to R&D to testing." },
+];
+
+const COMPARE = [
+  ["Connections", "Yes or no, often two-way", "One-way, weighted, specific to a topic"],
+  ["What counts", "Volume, engagement, reach", "Provenance, track record, something at stake"],
+  ["Optimizes for", "Attention", "Successful outcomes"],
+  ["How it fails", "Fake accounts, echo chambers", "Cold start, solved with affinity networks"],
+];
+
+const STEPS = [
+  { t: "Signed introduction", b: "The introducer signs a time-stamped record of who, to whom, and why." },
+  { t: "Double opt-in", b: "Both sides agree before they meet. Referred contacts always opt in first." },
+  { t: "Outcome recorded", b: "Nothing counts until an outcome is confirmed on the ledger." },
+  { t: "Trust updates", b: "Good outcomes raise standing along the path. Careless vouching lowers it." },
+];
+
+const WEIGHTS = [
+  { name: "Trust", what: "How much A credits B, on a specific topic", change: "Built through recorded outcomes; cut after disputes" },
+  { name: "Caliber", what: "Competence in the field: track record and expertise", change: "Ratings counted by each reviewer's own trust; fades slowly" },
+  { name: "Propensity", what: "Readiness to act now: speed, capacity, recent activity", change: "Fades fast, so inactive participants step back" },
+  { name: "Retention", what: "Keeping relationships in the network", change: "Rises with repeat activity; applied gradually, with appeal" },
+  { name: "Referral Yield", what: "New, high-quality participants brought in", change: "Rises with conversions, especially across networks" },
+  { name: "Affinity", what: "Shared institution, community or cause", change: "High at first for cold start; fades as track record builds" },
+  { name: "Surge Capacity", what: "Spare capacity when a crisis hits", change: "Monitored continuously in normal times" },
+];
+
+// Illustrative balances for the explorer, not measured values. Each mix sums to 100.
+const MIXES = [
+  { label: "Investor communities", mix: [22, 24, 18, 14, 10, 8, 4], lead: "Caliber and Trust lead", note: "Track record in the sector and follow-through matter most; readiness to act decides the order of access." },
+  { label: "Affinity networks", mix: [16, 12, 14, 14, 10, 30, 4], lead: "Affinity leads, for now", note: "Shared membership solves cold start. Its weight fades as members build a real record." },
+  { label: "Cause communities", mix: [16, 22, 14, 8, 8, 28, 4], lead: "Mission and Caliber lead", note: "Here Affinity means mission alignment, earned through actions, paired with specialist diligence." },
+  { label: "Crisis readiness", mix: [18, 24, 6, 16, 4, 6, 26], lead: "Surge Capacity leads", note: "Verified quality and spare capacity count most; holding to commitments under stress is rewarded." },
+];
+const MAX = 30;
+
+const LAYERS = [
+  { t: "Trust-weighted training data", b: "Data counts according to who created or vouched for it. Verified human material over synthetic filler." },
+  { t: "Trust-routed agents and memory", b: "High-stakes actions go only to agents and tools with a verified track record." },
+  { t: "Verified identity and evaluations", b: "Content credentials meet the graph. An evaluation counts as much as its auditor is trusted." },
+  { t: "The scoring model", b: "Seven weights, a softmax, and a balance learned per network." },
+  { t: "The relationship ledger", b: "Every recorded outcome becomes trust data no one can scrape." },
+];
+
+const RESEARCH = [
+  { t: "Total Net Worth", theory: "Total Net Worth = Human + Relationship + Financial Capital. Relationship capital is treated as a real asset that can be measured and moved.", rd: "Scoring relationship capital from the seven weights, and modelling how value best moves between people.", test: "Each member's network is scored as they organize it." },
+  { t: "Affinity networks and cause communities", theory: "Trust that already exists in a community is a starting point; shared mission is its own dimension of trust.", rd: "Affinity weights that fade as a real track record builds, and mission credentials earned through actions, not labels.", test: "Bringing alumni, community and cause networks onto the graph as connected networks." },
+  { t: "Sequenced access", theory: "An opportunity should reach the people best placed to receive it first, not whoever answers fastest.", rd: "A sequence-based algorithm that ranks fit, trust and readiness, opens access in timed stages, and passes unclaimed places to the next group.", test: "Applied to opportunities shared across member networks, with outcomes recorded on the ledger." },
+  { t: "Access Credits (AC)", theory: "Introductions and participation can be rewarded without a cash fee on every match.", rd: "An incentive system for earning Access Credits (AC) and redeeming them for benefits each member chooses and customizes.", test: "In arranged meetings, members redeem AC instead of paying." },
+  { t: "Credits, counted or not", theory: "The same credit can be measured exactly or simply understood between people, the way favours already work.", rd: "A ledger that keeps an exact count in the background while members use credits informally, without pricing every favour.", test: "Members exchange AC informally; the ledger keeps score only where it is needed." },
+];
+
+const APPS = [
+  { t: "Investor communities", b: "Access opened in stages by fit and follow-through. Offerings handled only by licensed third parties." },
+  { t: "Affinity networks", b: "Existing trust solves cold start, then fades to merit. Affinity shapes order of access, never eligibility." },
+  { t: "Cause communities", b: "Mission alignment earned through action, with pilots and commitments recognised alongside capital." },
+  { t: "Crisis readiness", b: "Suppliers verified before they're needed, activated by objective triggers with human approval." },
+];
+
+const ROLES_READING = ["Researcher or lab founder", "Family office or principal", "Investor or allocator", "Policymaker or planner", "Network operator"];
+---
+<Base
+  title="Trust Graph"
+  description="The Trust Graph: a verified, directional and weighted map of who trusts whom, on what, and how reliably they deliver. Relationship Capital as the foundation for frontier AI."
+  theme="light"
+  ownHeader
+>
+<link slot="head" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+<div class="tg">
+
+  <!-- Opening screen (Style D): electric blue poster -->
+  <section id="top" class="hero">
+    <header class="w bar">
+      <a href="#top" class="mark">Trust Graph<small>an {BRAND} lab</small></a>
+      <nav class="nav" aria-label="Trust Graph">
+        {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+      </nav>
+      <a href="#paper" class="b b-ink b-sm">Request the paper</a>
+    </header>
+    <div class="w hero-body">
+      <p class="kick">Working paper · 2026</p>
+      <h1>Trust,<br />weighted.</h1>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="sub">Relationship Capital as the foundation for frontier AI.</p>
+          <p class="hero-lead">A social graph counts who you know. The Trust Graph measures who trusts whom, on what, and how reliably they deliver: data that can't be scraped, for AI that can be believed.</p>
+          <div class="row">
+            <a href="#paper" class="b b-white">Request the white paper</a>
+            <a href="#abstract" class="b b-line-w">Read the abstract</a>
+          </div>
+        </div>
+        <div class="claims" aria-label="Three sample trust connections">
+          <div class="claim c1"><span class="who">Maya → Daniel<small>on climate infrastructure</small></span><span class="num">0.85</span></div>
+          <div class="claim c2"><span class="who">Daniel → Maya<small>on hiring</small></span><span class="num">0.41</span></div>
+          <div class="claim c3"><span class="who">New member<small>no record yet</small></span><span class="num">0.08</span></div>
+        </div>
+      </div>
+      <p class="sample">Sample names and scores, for illustration.</p>
+    </div>
+  </section>
+
+  <!-- Abstract and contents (Style B) -->
+  <section id="abstract" class="paper first">
+    <div class="w s">
+      <p class="slab">Abstract</p>
+      <div class="sbody">
+        <p class="abstract">The open web is an attention graph filling with synthetic content. We propose the Trust Graph: a verified, directional and weighted map of credibility between people, institutions and agents. It applies the attention principle to networks rather than words, and supports a frontier lab that competes on verifiable trust rather than scale.</p>
+      </div>
+    </div>
+    <div class="w s rule">
+      <p class="slab">In the paper</p>
+      <ol class="contents">
+        {CONTENTS.map((c) => <li><a href={c.href}><span class="cn">{c.n}</span><span class="ct">{c.t}</span><span class="cb">{c.b}</span></a></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 1. Counts vs weighs -->
+  <section id="problem" class="paper">
+    <div class="w s">
+      <p class="slab"><span class="num-l">1</span>Counts vs. weighs</p>
+      <div class="sbody">
+        <h2>The web counts connections. The Trust Graph weighs them.</h2>
+        <p class="lead">Today's AI is trained on the open web, an attention graph that rewards volume and is filling with synthetic content. More scale makes that problem bigger, not smaller. The Trust Graph starts from a different asset.</p>
+        <figure class="fig">
+          <div class="tbl">
+            <table>
+              <thead><tr><th scope="col"><span class="sr">Aspect</span></th><th scope="col">Social graph</th><th scope="col" class="hl">Trust Graph</th></tr></thead>
+              <tbody>{COMPARE.map(([a, s, t]) => <tr><th scope="row">{a}</th><td>{s}</td><td>{t}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <figcaption><strong>Table 1.</strong> Two ways to model a network.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The data -->
+  <section id="data" class="paper">
+    <div class="w s">
+      <p class="slab"><span class="num-l">2</span>The data</p>
+      <div class="sbody">
+        <h2>A dataset of verified trust, not scraped attention.</h2>
+        <div class="g2">
+          <div class="col">
+            <p class="lead">Every connection in the Trust Graph is one-way, weighted and specific to a topic. Maya's view of Daniel is not Daniel's view of Maya, and trust on climate says nothing about trust on hiring.</p>
+            <p>Edges are verified by outcomes rather than claims. The graph grows each time a member organizes their network through Relationship Capital Management (RCM), with incentives aligned so contributing pays them back, and each time an introduction is recorded on the relationship ledger.</p>
+            <p class="eq">Human Capital + <span class="hl">Relationship Capital</span> + Financial Capital <span class="total">= Total Net Worth</span></p>
+            <p class="small">Human and financial capital are already measured. The middle term is the one the Trust Graph builds.</p>
+          </div>
+          <figure class="fig">
+            <div class="frame">
+              <svg viewBox="0 0 600 536" role="img" aria-label="Line diagram of a trust graph: one-way weighted arrows between five nodes">
+                <defs>
+                  <marker id="rb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4fd8" /></marker>
+                  <marker id="rk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b0f1a" /></marker>
+                  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#eef0f4" /></pattern>
+                </defs>
+                <rect width="600" height="536" fill="url(#grid)" />
+                <g fill="none" stroke-linecap="round">
+                  <path d="M300 270 L 462 134" stroke="#1d4fd8" stroke-width="3.5" marker-end="url(#rb)" />
+                  <path d="M300 270 L 140 152" stroke="#0b0f1a" stroke-width="2" marker-end="url(#rk)" />
+                  <path d="M300 270 L 446 404" stroke="#0b0f1a" stroke-width="1.4" marker-end="url(#rk)" />
+                  <path d="M300 270 L 160 408" stroke="#0b0f1a" stroke-width="1" stroke-dasharray="4 5" marker-end="url(#rk)" />
+                  <path d="M146 136 L 450 118" stroke="#0b0f1a" stroke-width="1" marker-end="url(#rk)" />
+                  <path d="M478 148 L 466 390" stroke="#0b0f1a" stroke-width="1" marker-end="url(#rk)" />
+                </g>
+                <g font-family="Source Serif 4, serif" font-size="17" fill="#0b0f1a">
+                  <text x="392" y="190" fill="#1d4fd8">0.85 climate</text>
+                  <text x="156" y="226">0.62 AI infra</text>
+                  <text x="388" y="352">0.41 hiring</text>
+                  <text x="146" y="348" fill="#4a5468">0.08 new</text>
+                </g>
+                <circle cx="300" cy="270" r="26" fill="#0b0f1a" /><text x="300" y="276" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#fff">A</text>
+                <circle cx="476" cy="122" r="18" fill="#fff" stroke="#1d4fd8" stroke-width="2.5" /><text x="476" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#1d4fd8">B</text>
+                <circle cx="130" cy="140" r="16" fill="#fff" stroke="#0b0f1a" stroke-width="2" /><text x="130" y="145" text-anchor="middle" font-family="Inter, sans-serif" font-size="13">C</text>
+                <circle cx="458" cy="414" r="14" fill="#fff" stroke="#0b0f1a" stroke-width="2" /><text x="458" y="419" text-anchor="middle" font-family="Inter, sans-serif" font-size="12">D</text>
+                <circle cx="152" cy="416" r="11" fill="#fff" stroke="#8a93a6" stroke-width="1.5" stroke-dasharray="3 3" />
+              </svg>
+            </div>
+            <figcaption><strong>Figure 1.</strong> A trust graph. Edges are one-way and specific to a topic: A trusts B on climate at 0.85. Dashed: a new node with no record yet.</figcaption>
+          </figure>
+        </div>
+        <figure class="fig">
+          <ol class="lsteps">
+            {STEPS.map((s, i) => <li><span class="sn">{i + 1}</span><strong>{s.t}</strong><span>{s.b}</span></li>)}
+          </ol>
+          <figcaption><strong>Figure 2.</strong> How an edge is recorded on the relationship ledger, an append-only record of who introduced whom.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Attention analogy -->
+  <section id="attention" class="paper">
+    <div class="w s">
+      <p class="slab"><span class="num-l">3</span>How AI weighs relevance</p>
+      <div class="sbody">
+        <h2>Attention decides which words matter. The Trust Graph decides which sources matter.</h2>
+        <div class="pair">
+          <div>
+            <p class="cap">Inside a model</p>
+            <p class="say">The <mark>animal</mark> didn't cross the <span class="dim">street</span> because <span class="blue">it</span> was too tired.</p>
+          </div>
+          <div>
+            <p class="cap">Across a network</p>
+            <p class="say">For <span class="blue">this climate deal</span>, route first to the <mark>proven operator</mark>, not the <span class="dim">loudest account</span>.</p>
+          </div>
+        </div>
+        <p class="small">Attention scores each word against the others and normalizes with a softmax. The Trust Graph does the same for people, institutions and agents, on a given topic.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Scoring model: interactive explorer -->
+  <section id="model" class="paper">
+    <div class="w s">
+      <p class="slab"><span class="num-l">4</span>The scoring model</p>
+      <div class="sbody">
+        <h2>Every connection is scored for the situation in front of it.</h2>
+        <p class="lead">Seven weights pass through a softmax, the same normalizing step attention uses. Like attention heads, each kind of network learns its own balance.</p>
+        <p class="formula">Weight = softmax( <span>Trust + Caliber + Propensity + Retention + Referral Yield + Affinity + Surge Capacity</span> )</p>
+        <figure class="fig">
+          <div class="g2 top" id="explorer">
+            <div class="col">
+              <div role="group" aria-label="Network type" class="tabs">
+                {MIXES.map((m, i) => <button type="button" class:list={["tab", { on: i === 0 }]} aria-pressed={i === 0 ? "true" : "false"} data-i={i}>{m.label}</button>)}
+              </div>
+              <div class="leadbox" aria-live="polite"><strong id="mx-lead">{MIXES[0].lead}</strong><span id="mx-note">{MIXES[0].note}</span></div>
+              <div class="bars">
+                {WEIGHTS.map((w, k) => (
+                  <div class="wrow">
+                    <span class="wn">{w.name}</span>
+                    <span class="track"><span class="fill" data-k={k} style={`width:${Math.round(MIXES[0].mix[k] / MAX * 100)}%`}></span></span>
+                    <span class="pct" data-p={k}>{MIXES[0].mix[k]}%</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <dl class="defs">
+              {WEIGHTS.map((w) => <div><dt>{w.name}</dt><dd>{w.what}</dd><dd class="d2">{w.change}</dd></div>)}
+            </dl>
+          </div>
+          <figcaption><strong>Figure 3.</strong> The balance of the seven weights by kind of network. Illustrative, not measured values. Compliance checks sit outside the mix as a hard filter: a participant who doesn't pass them is never routed.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. The lab (Style D band) -->
+  <section id="lab" class="band">
+    <div class="w s">
+      <p class="slab"><span class="num-l">5</span>The lab architecture</p>
+      <div class="sbody">
+        <h2>A frontier lab that competes on verifiable trust, not raw scale.</h2>
+        <p class="lead">Scale can be bought. Trust checked against real outcomes compounds, and it can't be scraped from the web. Five layers, from the data up.</p>
+        <ol class="lab-layers">
+          {LAYERS.map((l, i) => <li><span class="ln">{String(i + 1).padStart(2, "0")}</span><strong>{l.t}</strong><span class="lb">{l.b}</span></li>)}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Research and IP -->
+  <section id="research" class="paper">
+    <div class="w s">
+      <p class="slab"><span class="num-l">6</span>Research program</p>
+      <div class="sbody">
+        <h2>The theory behind the graph, developed and tested in practice.</h2>
+        <p class="lead">Five areas of original theory and IP. Each moves from theory, to R&amp;D, to testing in live networks, and what the testing teaches feeds back into the theory.</p>
+        <div class="tbl rtbl">
+          <table>
+            <thead><tr><th scope="col">Area</th><th scope="col">Theory</th><th scope="col">R&amp;D</th><th scope="col" class="hl">Testing in practice</th></tr></thead>
+            <tbody>
+              {RESEARCH.map((r) => <tr><th scope="row">{r.t}</th><td data-l="Theory">{r.theory}</td><td data-l="R&D">{r.rd}</td><td data-l="Testing">{r.test}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Applications (Style D dark strip) -->
+  <section id="apps" class="band">
+    <div class="w s">
+      <p class="slab"><span class="num-l">7</span>Applications</p>
+      <div class="sbody">
+        <h2>Proving grounds that produce trust data from day one.</h2>
+        <p class="lead">Applications are incubated on the data, and every recorded outcome makes the graph more accurate. The first, matching across networks, runs in <a href="/how-it-works">{BRAND}</a>.</p>
+        <div class="apps">
+          {APPS.map((a) => <div><strong>{a.t}</strong><span>{a.b}</span></div>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Colophon: Access-X as a sub-mention -->
+  <section class="paper">
+    <div class="w s">
+      <p class="slab">About this work</p>
+      <div class="sbody">
+        <p class="colophon">The {BRAND} Trust Graph is compiled and researched by <a href="/">{BRAND}</a>, which acts as the frontier lab, the compiler of the dataset and the incubator of the applications built on it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- White paper request -->
+  <section id="paper" class="paper ask">
+    <div class="w s">
+      <p class="slab">White paper</p>
+      <div class="sbody g2 top">
+        <div class="col">
+          <h2>The Trust Graph: Relationship Capital as the Foundation for Frontier AI</h2>
+          <p class="lead">For frontier-lab founders and researchers, family offices and institutional investors, and resilience planners. Shared on request.</p>
+          <ul class="list">
+            <li>How attention works, and where the analogy holds</li>
+            <li>The scoring model and the relationship ledger</li>
+            <li>The frontier-lab architecture</li>
+            <li>Theory, R&amp;D and testing behind each area</li>
+            <li>Applications, governance and risks</li>
+          </ul>
+        </div>
+        <div>
+          <form id="wp-form" class="form" action={LINKS.formEndpoint || undefined} method="post" novalidate>
+            {!LINKS.formEndpoint && <Pending block>Form destination not chosen yet. Submissions are not sent anywhere in this build.</Pending>}
+            <label class="f">Full name *<input type="text" name="name" autocomplete="name" required /></label>
+            <label class="f">Email *<input type="email" name="email" autocomplete="email" required /></label>
+            <label class="f">Organization<input type="text" name="organization" autocomplete="organization" /></label>
+            <label class="f">I'm reading as<select name="reading_as">{ROLES_READING.map((r) => <option>{r}</option>)}</select></label>
+            <label class="f full">Referred by<input type="text" name="referred_by" /></label>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" />
+            <input type="hidden" name="_subject" value="Trust Graph white paper request" />
+            <input type="hidden" name="form" value="trust-graph-white-paper" />
+            <label class="consent full"><input type="checkbox" name="consent" required />I consent to be contacted by {BRAND} about this request. *</label>
+            <p id="wp-error" class="err full" role="alert" hidden></p>
+            <button type="submit" class="b b-blue full">Request the white paper</button>
+          </form>
+          <div id="wp-thanks" class="form thanks" tabindex="-1" hidden>
+            <h3>Thank you.</h3>
+            <p>Your request is in. The team will be in touch to share the white paper.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</Base>
+
+<script define:vars={{ MIXES, MAX }}>
+  const root = document.getElementById("explorer");
+  if (root) {
+    const tabs = root.querySelectorAll(".tab");
+    const pick = (i) => {
+      const m = MIXES[i];
+      tabs.forEach((t, k) => { t.classList.toggle("on", k === i); t.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+      root.querySelector("#mx-lead").textContent = m.lead;
+      root.querySelector("#mx-note").textContent = m.note;
+      root.querySelectorAll(".fill").forEach((el) => { el.style.width = Math.round(m.mix[+el.dataset.k] / MAX * 100) + "%"; });
+      root.querySelectorAll(".pct").forEach((el) => { el.textContent = m.mix[+el.dataset.p] + "%"; });
+    };
+    tabs.forEach((t) => t.addEventListener("click", () => pick(+t.dataset.i)));
+  }
+</script>
+
+<script>
+  const form = document.getElementById("wp-form") as HTMLFormElement | null;
+  const thanks = document.getElementById("wp-thanks");
+  const error = document.getElementById("wp-error");
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      error!.textContent = "Please fill in the required fields marked *.";
+      error!.hidden = false;
+      (form.querySelector(":invalid") as HTMLElement | null)?.focus();
+      return;
+    }
+    error!.hidden = true;
+    const data = new FormData(form);
+    if (data.get("_gotcha")) return; // honeypot filled: drop silently
+    const endpoint = form.getAttribute("action");
+    if (endpoint) {
+      const button = form.querySelector("button[type=submit]") as HTMLButtonElement;
+      button.disabled = true;
+      button.textContent = "Sending…";
+      let ok = false;
+      try {
+        const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        ok = res.ok;
+      } catch {}
+      button.disabled = false;
+      button.textContent = "Request the white paper";
+      if (!ok) {
+        error!.textContent = "Something went wrong sending your request. Please try again in a moment.";
+        error!.hidden = false;
+        return;
+      }
+    }
+    form.hidden = true;
+    thanks!.hidden = false;
+    thanks!.focus();
+  });
+</script>
+
+<style>
+  /* Trust Graph palette: B (Research Lab) paper + D (Electric Poster) opening and bands. Values live here only. */
+  .tg {
+    --ink: #0b0f1a;
+    --ink-2: #262d3d;
+    --ink-3: #4a5468;
+    --rule: #c9ced8;
+    --grid: #eef0f4;
+    --blue: #1d4fd8;        /* links and highlights on white */
+    --electric: #1f5ae6;    /* opening screen */
+    --night: #060a14;       /* bands */
+    --sky: #7fb0ff;         /* highlights on dark */
+    --serif: "Source Serif 4", Georgia, serif;
+    --display: "Space Grotesk", system-ui, sans-serif;
+    background: #fff;
+    color: var(--ink);
+    font: 400 16px/1.6 "Inter", system-ui, sans-serif;
+    overflow-x: clip;
+  }
+  .tg :global(*) { min-width: 0; }
+  .tg h1, .tg h2, .tg h3 { text-transform: none; text-wrap: balance; }
+  .tg h2 { font: 600 clamp(30px, 3.6vw, 46px)/1.1 var(--serif); letter-spacing: -0.015em; }
+  .tg h3 { font: 600 22px/1.25 var(--serif); letter-spacing: 0; }
+  .tg a { color: var(--blue); }
+  .tg a:hover { color: var(--ink); }
+  .w { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 5vw, 80px); }
+  .col { display: flex; flex-direction: column; gap: 18px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .g2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: clamp(28px, 4vw, 56px); align-items: start; }
+  .lead { font: 400 19px/1.6 var(--serif); color: var(--ink-2); max-width: 720px; }
+  .small { color: var(--ink-3); font-size: 14px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  /* Buttons: square in the paper, pill on the poster */
+  .b { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; font: 600 15px "Inter", sans-serif; text-decoration: none; border: 0; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+  .b-sm { min-height: 44px; font-size: 14px; padding: 0 20px; }
+  .hero .b { border-radius: 100px; }
+  .tg .b-ink { background: var(--night); color: #fff; }
+  .tg .b-ink:hover { background: #1a2238; color: #fff; }
+  .tg .b-white { background: #fff; color: #1243b8; }
+  .tg .b-white:hover { background: #e6eeff; color: #1243b8; }
+  .tg .b-line-w { border: 2px solid rgba(255, 255, 255, 0.7); color: #fff; }
+  .tg .b-line-w:hover { border-color: #fff; color: #fff; }
+  .tg .b-blue { background: var(--blue); color: #fff; }
+  .tg .b-blue:hover { background: var(--ink); color: #fff; }
+
+  /* Opening screen (D) */
+  .hero { background: var(--electric); color: #fff; overflow: hidden; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 22px; padding-bottom: 22px; }
+  .tg .mark { display: flex; flex-direction: column; font: 700 19px/1.1 var(--display); color: #fff; text-decoration: none; flex: none; }
+  .mark small { font: 400 12px "Inter", sans-serif; color: #dfe9ff; margin-top: 3px; }
+  .nav { display: flex; gap: 26px; font-size: 15px; font-weight: 500; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .tg .nav a { color: #fff; text-decoration: none; white-space: nowrap; flex: none; }
+  .tg .nav a:hover { color: #dfe9ff; text-decoration: underline; }
+  .hero-body { padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(40px, 5vw, 64px); display: flex; flex-direction: column; gap: 24px; }
+  .kick { font-size: 15px; font-weight: 500; color: #dfe9ff; }
+  .hero h1 { font: 700 clamp(72px, 13vw, 190px)/0.9 var(--display); letter-spacing: -0.045em; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 500px); gap: clamp(32px, 5vw, 64px); align-items: end; }
+  .hero-copy { display: flex; flex-direction: column; gap: 20px; }
+  .sub { font: 400 clamp(24px, 2.6vw, 32px)/1.25 var(--serif); font-style: italic; }
+  .hero-lead { font-size: clamp(17px, 1.6vw, 20px); line-height: 1.55; max-width: 620px; }
+  .claims { display: flex; flex-direction: column; gap: 10px; transform: rotate(-3deg); margin-bottom: 8px; }
+  .claim { border-radius: 18px; padding: 18px 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .who { font: 500 18px var(--display); }
+  .who small { display: block; font: 400 14px "Inter", sans-serif; color: #a3acbf; }
+  .num { font: 700 40px var(--display); }
+  .c1 { background: var(--night); box-shadow: 0 24px 40px rgba(6, 10, 20, 0.35); } .c1 .num { color: var(--sky); }
+  .c2 { background: #0d1630; margin-left: 28px; } .c2 .num { color: #dfe5f0; }
+  .c3 { background: rgba(6, 10, 20, 0.35); border: 1px dashed rgba(255, 255, 255, 0.5); margin-left: 56px; } .c3 small, .c3 .num { color: #dfe9ff; }
+  .sample { font-size: 13px; color: #dfe9ff; }
+
+  /* Paper body (B) */
+  .paper { border-top: 1px solid var(--ink); padding: clamp(56px, 7vw, 96px) 0; }
+  .paper.first { border-top: 0; padding-top: clamp(40px, 5vw, 64px); }
+  .s { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); }
+  .s.rule { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--rule); }
+  .slab { font: 600 17px/1.3 var(--serif); display: flex; flex-direction: column; gap: 6px; }
+  .num-l { font: 700 52px/1 var(--display); color: var(--blue); letter-spacing: -0.03em; }
+  .sbody { display: flex; flex-direction: column; gap: 22px; }
+  .abstract { font: 400 clamp(20px, 2vw, 24px)/1.55 var(--serif); color: var(--ink-2); max-width: 860px; }
+  .contents { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 40px; }
+  .contents a { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+  .contents a:hover .ct { color: var(--blue); }
+  .cn { font: 700 17px var(--display); color: var(--blue); grid-row: span 2; }
+  .ct { font: 600 17px var(--serif); }
+  .cb { color: var(--ink-3); font-size: 15px; }
+
+  .fig { margin: 8px 0 0; display: flex; flex-direction: column; gap: 12px; }
+  figcaption { font: 400 15px/1.5 var(--serif); color: var(--ink-3); max-width: 860px; }
+  figcaption strong { color: var(--ink); }
+  .frame { border: 1px solid var(--ink); aspect-ratio: 1.12; position: relative; }
+  .frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .tbl { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); overflow-x: auto; }
+  .tbl table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .tbl th, .tbl td { padding: 14px 14px 14px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); letter-spacing: 0; text-transform: none; white-space: normal; font-family: "Inter", sans-serif; }
+  .tbl tr:last-child th, .tbl tr:last-child td { border-bottom: 0; }
+  .tbl thead th { font: 600 13px "Inter", sans-serif; color: var(--ink-3); border-bottom: 1px solid var(--ink); }
+  .tbl thead th.hl { color: var(--blue); }
+  .tbl tbody th { font: 600 16px var(--serif); color: var(--ink); }
+  .tbl td { color: var(--ink-2); font-weight: 400; }
+  .tbl td:last-child { color: var(--ink); }
+
+  .eq { font: 600 clamp(20px, 2vw, 24px)/1.5 var(--serif); padding: 18px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .eq .hl { color: #fff; background: var(--electric); padding: 0 8px; white-space: nowrap; }
+  .eq .total { color: var(--blue); white-space: nowrap; }
+
+  .lsteps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); border-top: 1px solid var(--ink); }
+  .lsteps li { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 18px 0; border-bottom: 1px solid var(--rule); }
+  .lsteps strong { font: 600 18px var(--serif); }
+  .lsteps span:not(.sn) { color: var(--ink-2); font-size: 15px; }
+  .sn { font: 700 28px var(--display); color: var(--blue); }
+
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .pair > div { padding: 24px 24px 24px 0; display: flex; flex-direction: column; gap: 10px; }
+  .pair > div + div { border-left: 1px solid var(--rule); padding-left: 24px; }
+  .cap { font-size: 14px; font-weight: 600; color: var(--ink-3); }
+  .say { font: 400 clamp(22px, 2.4vw, 30px)/1.4 var(--serif); }
+  .say mark { color: var(--ink); background: rgba(31, 90, 230, 0.12); padding: 0 4px; border-bottom: 3px solid var(--electric); }
+  .say .dim { color: #9aa3b5; }
+  .say .blue { color: var(--blue); }
+
+  .formula { font: 500 clamp(14px, 1.5vw, 18px)/1.5 var(--display); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 16px 0; overflow-x: auto; white-space: nowrap; }
+  .formula span { color: var(--blue); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab { min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); background: #fff; color: var(--ink); font: 500 14px "Inter", sans-serif; cursor: pointer; }
+  .tab:hover { border-color: var(--blue); color: var(--blue); }
+  .tab.on { background: var(--electric); border-color: var(--electric); color: #fff; }
+  .leadbox { border-left: 3px solid var(--electric); padding: 4px 0 4px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .leadbox strong { font: 600 20px var(--serif); }
+  .leadbox span { color: var(--ink-2); }
+  .bars { display: flex; flex-direction: column; gap: 10px; }
+  .wrow { display: grid; grid-template-columns: 130px minmax(0, 1fr) 46px; gap: 14px; align-items: center; }
+  .wn { font: 600 15px var(--serif); }
+  .track { height: 18px; background: var(--grid); display: block; }
+  .fill { display: block; height: 100%; background: var(--electric); transition: width .5s ease; }
+  .pct { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: 14px; }
+  .defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); border-top: 1px solid var(--ink); }
+  .defs div { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 2px; }
+  .defs dt { font: 600 17px var(--serif); }
+  .defs dd { color: var(--ink-2); font-size: 14px; }
+  .defs dd.d2 { color: var(--ink-3); font-size: 13px; }
+
+  /* Dark bands (D) */
+  .band { background: var(--night); color: #fff; padding: clamp(56px, 7vw, 96px) 0; }
+  .band .lead { color: #c5cddb; }
+  .band .num-l { color: var(--sky); }
+  .tg .band a { color: var(--sky); }
+  .lab-layers { list-style: none; border-top: 1px solid rgba(255, 255, 255, 0.5); }
+  .lab-layers li { display: grid; grid-template-columns: 56px minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+  .ln { font: 700 22px var(--display); color: var(--sky); }
+  .lab-layers strong { font: 600 21px var(--serif); }
+  .lb { color: #c5cddb; font-size: 15px; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 32px; border-top: 1px solid rgba(255, 255, 255, 0.5); padding-top: 24px; }
+  .apps div { display: flex; flex-direction: column; gap: 8px; }
+  .apps strong { font: 700 24px/1.15 var(--display); letter-spacing: -0.01em; }
+  .apps span { color: #a3acbf; font-size: 15px; }
+  .band + .band { border-top: 1px solid rgba(255, 255, 255, 0.16); }
+
+  .colophon { font: 400 17px/1.6 var(--serif); color: var(--ink-3); max-width: 760px; }
+
+  /* White paper form */
+  .ask { background: #f4f6fa; }
+  .ask .g2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .list { padding-left: 18px; color: var(--ink-2); display: flex; flex-direction: column; gap: 6px; }
+  .form { border: 1px solid var(--ink); padding: 28px; background: #fff; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+  .full { grid-column: 1 / -1; }
+  .f { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-3); }
+  .f input, .f select { min-height: 48px; border: 1px solid #8a93a6; border-radius: 0; background: #fff; color: var(--ink); font: 16px "Inter", sans-serif; padding: 0 14px; }
+  .f input:focus, .f select:focus, .tab:focus-visible, .b:focus-visible { outline: 2px solid var(--electric); outline-offset: 2px; }
+  .consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--ink-2); }
+  .consent input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--electric); flex: none; }
+  .err { color: #b42318; font-size: 14px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .thanks { display: flex; flex-direction: column; gap: 8px; }
+  .thanks[hidden], .form[hidden] { display: none; }
+
+  @media (max-width: 1100px) {
+    .bar { flex-wrap: wrap; }
+    .nav { order: 3; flex-basis: 100%; }
+  }
+  @media (max-width: 900px) {
+    .s { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .slab { flex-direction: row; align-items: baseline; gap: 12px; }
+    .num-l { font-size: 36px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .lab-layers li { grid-template-columns: 40px minmax(0, 1fr); }
+    .lb { grid-column: 2; }
+    .pair > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+    .rtbl thead { display: none; }
+    .rtbl tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+    .rtbl th, .rtbl td { display: block; border: 0; padding: 4px 0; }
+    .rtbl td::before { content: attr(data-l) " · "; font-weight: 600; color: var(--blue); }
+  }
+  @media (max-width: 600px) {
+    .c2 { margin-left: 14px; } .c3 { margin-left: 28px; }
+    .num { font-size: 32px; }
+    .wrow { grid-template-columns: 104px minmax(0, 1fr) 42px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+</style>
