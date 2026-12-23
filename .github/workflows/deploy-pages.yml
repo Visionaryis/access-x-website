@@ -1,6 +1,8 @@
-# Builds the Astro site in site/ and publishes it to GitHub Pages.
-# Runs on every push to main, and can be started by hand from the Actions tab.
-# Custom domain (access-x.com) is set in Repo -> Settings -> Pages.
+# Publishes the Access-X website to GitHub Pages (access-x.com).
+# Two websites live in this repository:
+#   site-2027/  the current website (plain HTML, no build)
+#   site/       the first website from December 2026 (Astro), kept for reference
+# To swap back: change 'site-2027' in the SITE line to 'site' and push. Or, for a one-off, run this from the Actions tab and pick a site.
 name: Deploy site to GitHub Pages
 
 on:
@@ -8,46 +10,56 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "site-2027/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
+    inputs:
+      which:
+        description: Website to publish
+        type: choice
+        options: [site-2027, site]
+        default: site-2027
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# One deploy at a time; let a running deploy finish rather than cancel it.
 concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  SITE: ${{ inputs.which || 'site-2027' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: site
     steps:
       - name: Check out
         uses: actions/checkout@v4
 
       - name: Set up Node
+        if: env.SITE == 'site'
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: site/package-lock.json
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Build the first website
+        if: env.SITE == 'site'
+        working-directory: site
+        run: npm ci && npm run build && mv dist ../_site
 
-      - name: Build
-        run: npm run build
+      - name: Collect the new website
+        if: env.SITE == 'site-2027'
+        run: cp -R site-2027 _site
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site/dist
+          path: _site
 
   deploy:
     needs: build

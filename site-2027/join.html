@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request access | Access-X</title>
+<meta name="description" content="Tell us what you're interested in and request access to Access-X.">
+<link rel="canonical" href="https://access-x.com/join">
+<meta property="og:site_name" content="Access-X">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Request access | Access-X">
+<meta property="og:description" content="Tell us what you're interested in and request access to Access-X.">
+<meta property="og:url" content="https://access-x.com/join">
+<meta name="theme-color" content="#fdf3e4">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="w bar">
+    <a class="logo" href="index.html" aria-label="Access-X home"><img src="img/access-x-wordmark-on-light.svg" alt="Access-X" width="140" height="52"></a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="index.html#app">Web app</a>
+      <a href="index.html#qam">Meetings</a>
+      <a href="index.html#market">Marketplace</a>
+      <a href="index.html#concierge">Concierge</a>
+      <a href="index.html#events">Events</a>
+      <details class="sub" id="tg">
+        <summary>Trust Graph</summary>
+        <div>
+          <a href="https://trustgraph.access-x.com/">Overview</a>
+          <a href="https://trustgraph.access-x.com/data.html">The data</a>
+          <a href="https://trustgraph.access-x.com/model.html">The model</a>
+          <a href="https://trustgraph.access-x.com/lab.html">The lab</a>
+          <a href="https://trustgraph.access-x.com/research.html">Research</a>
+          <a href="https://trustgraph.access-x.com/applications.html">Applications</a>
+          <a href="https://trustgraph.access-x.com/white-paper.html">White paper</a>
+        </div>
+      </details>
+      <details class="sub wide">
+        <summary>More</summary>
+        <div>
+          <a href="how-it-works.html">How it works</a>
+          <a href="meetings.html">Meetings, step by step</a>
+          <a href="marketplace.html">Sample marketplace postings</a>
+          <a href="concierge.html">The concierge in detail</a>
+          <a href="events.html">Event access</a>
+          <a href="https://visionary.is/history.html">History<small>Visionary Access Network 1.0</small></a>
+        </div>
+      </details>
+      <a class="btn line" href="join.html">Request access</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="paper" id="invite">
+  <div class="w split">
+    <div>
+      <p class="kick">By invitation</p>
+      <h1>Tell us what you're interested in</h1>
+      <p>A few questions, so we can invite you to the right things first. A person reads every request.</p>
+      <p>If a member referred you, name them. They get the credit.</p>
+    </div>
+    <form id="form" novalidate>
+      <input type="hidden" name="form" value="Request access">
+      <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label>I'm joining as<select id="f-role" name="role"><option>Investor or family office</option><option>Access Partner</option><option>Founder or capital seeker</option><option>Something else</option></select></label>
+      <label>Referred by<input id="f-ref" name="referred_by" placeholder="Member's name, if you have one"></label>
+      <fieldset>
+        <legend>I'm interested in</legend>
+        <div class="picks">
+          <label><input type="checkbox" name="interests" value="The web app" data-k="app"><span>The web app</span></label>
+          <label><input type="checkbox" name="interests" value="Qualified Arranged Meetings (QAM)" data-k="meet"><span>Qualified Arranged Meetings (QAM)</span></label>
+          <label><input type="checkbox" name="interests" value="Deal matching marketplace" data-k="market"><span>Deal matching marketplace</span></label>
+          <label><input type="checkbox" name="interests" value="Event access" data-k="events"><span>Event access</span></label>
+          <label><input type="checkbox" name="interests" value="Alternative investments" data-k="s0"><span>Alternative investments</span></label>
+          <label><input type="checkbox" name="interests" value="Wealth management" data-k="s1"><span>Wealth management</span></label>
+          <label><input type="checkbox" name="interests" value="Longevity and health" data-k="s2"><span>Longevity and health</span></label>
+          <label><input type="checkbox" name="interests" value="Lifestyle and experiences" data-k="s3"><span>Lifestyle and experiences</span></label>
+          <label><input type="checkbox" name="interests" value="Speaking opportunities" data-k="s4"><span>Speaking opportunities</span></label>
+          <label><input type="checkbox" name="interests" value="Reputation management" data-k="s5"><span>Reputation management</span></label>
+        </div>
+      </fieldset>
+      <label class="full">What are you looking for right now?<textarea id="f-want" name="looking_for" rows="3" placeholder="Optional"></textarea></label>
+      <label class="full">What could you offer other members?<textarea id="f-give" name="can_offer" rows="3" placeholder="Optional"></textarea></label>
+      <label class="check"><input id="f-ok" name="consent" type="checkbox" required><span>I agree to be contacted by Access-X about my request.</span></label>
+      <button class="btn solid" type="submit">Send request</button>
+      <p id="fmsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <div class="foot"><img src="img/access-x-wordmark-on-dark.svg" alt="Access-X" width="140" height="52"><p>Access. Connect. Transact.</p>
+      <nav aria-label="Footer"><a href="https://trustgraph.access-x.com/">Trust Graph</a><a href="https://app.access-x.com/">Web app</a><a href="attribution-compliance.html">Attribution &amp; Compliance</a><a href="https://app.access-x.com/privacy.html">Privacy</a><a href="https://app.access-x.com/terms.html">Terms</a><a href="contact.html">Contact</a></nav></div>
+    <p class="fine">Access-X is a relationship capital management platform and membership network. Access-X is not a registered broker-dealer or investment adviser and does not offer, sell or recommend securities. Any securities transactions are conducted solely through properly licensed third parties. Nothing on this site is an offer to sell or a solicitation of an offer to buy any security.</p>
+    <p class="fine">© 2026 Access-X</p>
+  </div>
+</footer>
+<script src="pages.js"></script>
+</body>
+</html>
