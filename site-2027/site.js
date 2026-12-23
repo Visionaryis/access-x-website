@@ -19,7 +19,7 @@ const toPath = (pts, x = 0, y = 0) => "M" + pts.map((p) => (p[0] + x).toFixed(1)
    2 Earn: you refer people into the bank and Access Credits come back
    3 Meet: you redeem credits, the other network opens and new people meet you */
 const B = [500, 320], ME = 5, STACK = [226, 246];
-const G = [[70, 250], [135, 130], [190, 205], [262, 92], [150, 345], [240, 310], [95, 430], [185, 465], [300, 415], [255, 555], [140, 555], [338, 200], [352, 325], [355, 490]];
+const G = [[70, 250], [135, 130], [190, 205], [262, 92], [150, 345], [240, 310], [95, 430], [185, 465], [300, 415], [255, 555], [140, 555], [338, 200], [352, 325], [318, 480]];
 const N = G.map(([x, y]) => [1000 - x, 640 - y]);
 const E = [[0, 2], [1, 2], [2, 3], [2, 5], [0, 4], [4, 5], [4, 7], [6, 7], [7, 10], [7, 9], [7, 8], [5, 12], [8, 12], [3, 11], [11, 2], [8, 13], [9, 13], [0, 6]];
 const BIG = new Set([2, 7]);
@@ -78,18 +78,31 @@ function chip(x, y, txt, a, col) {
   cx.fillStyle = col ? "#fff" : NAVY; cx.fillText(txt, X, y + 1); cx.globalAlpha = 1;
 }
 
-/* The attribution ledger under the bank: each referral is checked and written down as a linked record */
+/* The attribution ledger under the bank: who referred whom, the attribution received, then the credit redeemed */
+const ROLE = { "Access partner": "#c98f1f", "Investor": NAVY, "Seeker": BLUE };
+const ENTRIES = [["Access partner", "Investor"], ["Investor", "Seeker"], ["Seeker", "Access partner"]];
+function person(x, y, r, col) {
+  dot(x, y, r, col, "#fff", 2.5); cx.save(); cx.beginPath(); cx.arc(x, y, r - 1.5, 0, 7); cx.clip();
+  dot(x, y - r * .22, r * .34, "#fff"); dot(x, y + r * .82, r * .62, "#fff"); cx.restore();
+}
+function mark3(x, y, r, got, used) {                 // empty, then a gold credit, then a blue tick
+  dot(x, y, r, "#fff", "#0a1a4a59", 2); if (got > 0) { dot(x, y, r * got, "#e3b04b", "#6e4a05", r * .13); if (r > 15 && got === 1 && !used) { cx.fillStyle = "#3d2800"; cx.font = `700 ${r * .9}px Figtree, sans-serif`; cx.textAlign = "center"; cx.fillText("AC", x, y + 1); } }
+  if (used > 0) { dot(x, y, r * used * (1 + .3 * Math.sin(used * Math.PI)), BLUE); cx.strokeStyle = "#fff"; cx.lineWidth = r * .26; cx.lineCap = cx.lineJoin = "round"; line(cx, [[x - r * .43, y], [x - r * .1, y + r * .33], [x + r * .46, y - r * .33]]); }
+}
 function ledger(a, rows) {
-  if (a <= 0) return; const w = 214, x = B[0] - w / 2, y = 450, hh = 34, rh = 44, small = scale < .6, fs = Math.max(21, 11.5 / scale);
+  if (a <= 0) return; const w = 316, x = B[0] - w / 2, y = 456, hh = 36, rh = 48, small = scale < .56, fs = small ? 11 / scale : Math.max(19, 11.5 / scale);
+  const used = rows.some((r) => r[1] > .5);
   cx.globalAlpha = a; cx.strokeStyle = BLUE; cx.lineWidth = Math.max(3, 1.3 / scale); line(cx, [[B[0], 418], [B[0], y]]);
   cx.fillStyle = "#fff"; cx.fillRect(x, y, w, hh + rh * 3); cx.fillStyle = NAVY; cx.fillRect(x, y, w, hh); cx.strokeStyle = NAVY; cx.lineWidth = Math.max(2, 1 / scale); cx.strokeRect(x, y, w, hh + rh * 3);
-  cx.fillStyle = "#fff"; cx.font = `600 ${small ? fs : 21}px Figtree, sans-serif`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText(small ? "Ledger" : "Attribution ledger", B[0], y + hh / 2 + 1);
-  rows.forEach((k, i) => { const cy = y + hh + rh * (i + .5), bx = x + 28, r = 14;
-    if (i) { cx.globalAlpha = a * (.25 + .75 * k); cx.strokeStyle = k > 0 ? BLUE : "#0a1a4a59"; cx.lineWidth = 3; line(cx, [[bx, cy - rh + r], [bx, cy - r]]); }
-    cx.globalAlpha = a; dot(bx, cy, r, "#fff", "#0a1a4a59", 2); if (k <= 0) return;
-    cx.globalAlpha = a * k; cx.fillStyle = "#0a35d617"; cx.fillRect(x + 50, cy - rh / 2 + 4, w - 57, rh - 8);
-    dot(bx, cy, r * (1 + .5 * Math.sin(k * Math.PI)), BLUE); cx.strokeStyle = "#fff"; cx.lineWidth = 3.6; cx.lineCap = cx.lineJoin = "round"; line(cx, [[bx - 6, cy], [bx - 1.5, cy + 4.5], [bx + 6.5, cy - 4.5]]);
-    cx.fillStyle = NAVY; cx.font = `600 ${fs}px Figtree, sans-serif`; cx.textAlign = "left"; cx.fillText("You, first", x + 60, cy + 1); });
+  cx.textBaseline = "middle"; cx.fillStyle = "#fff"; cx.font = `600 ${small ? fs : 21}px Figtree, sans-serif`; cx.textAlign = "center";
+  cx.fillText(!small ? "Attribution ledger" : used ? "Credits redeemed" : rows[0][0] > .5 ? "Attribution received" : "Attribution ledger", B[0], y + hh / 2 + 1);
+  rows.forEach(([k, u], i) => { const [from, to] = ENTRIES[i], cy = y + hh + rh * (i + .5);
+    if (i) { cx.globalAlpha = a * .22; cx.strokeStyle = NAVY; cx.lineWidth = 1.5; line(cx, [[x + 8, cy - rh / 2], [x + w - 8, cy - rh / 2]]); }
+    cx.globalAlpha = a * (.3 + .7 * k);
+    if (small) { mark3(x + 27, cy, 17, k, u); cx.fillStyle = NAVY; cx.font = `600 ${fs}px Figtree, sans-serif`; cx.textAlign = "left"; cx.fillText(`${from.replace("Access partner", "Partner")} → ${to === "Access partner" ? "Partner" : to}`, x + 52, cy + 1); return; }
+    person(x + 40, cy, 14, ROLE[to]); person(x + 22, cy, 14, ROLE[from]);
+    cx.textAlign = "left"; cx.fillStyle = NAVY; cx.font = `600 ${fs}px Figtree, sans-serif`; cx.fillText(`${from} → ${to}`, x + 63, cy - 10);
+    if (k <= 0) return; cx.globalAlpha = a * k; cx.fillStyle = u > .5 ? BLUE : "#7a5306"; cx.font = `500 ${fs * .92}px Figtree, sans-serif`; cx.fillText(u > .5 ? "Credit redeemed" : "Attribution received", x + 63, cy + 12); mark3(x + w - 20, cy + 11, 10, k, u); });
   cx.globalAlpha = 1;
 }
 
@@ -136,7 +149,7 @@ function draw(t) {
   // the bank sits on top, so everything visibly passes through it
   cx.globalAlpha = 1; put(L.bank, (.25 + .75 * p(3.4, 4.5)) * out + .25 * (1 - out));
   for (const s of [...ref.map((m) => m.s + .8), ...meet.map((m) => m.s + .65)]) { const k = (t - s) / .8; if (k > 0 && k < 1) { cx.globalAlpha = (1 - k) * out; dot(B[0], B[1], 64 + k * 58, null, BLUE, 4); } }
-  ledger(p(4.3, 4.9) * out, ref.map((m) => m.w));
+  ledger(p(4.3, 4.9) * out, ref.map((m, i) => [m.w, p(meet[i].s + .6, meet[i].s + 1.1)]));
   meet.forEach((m) => { if (m.k > 0) { cx.globalAlpha = out * clamp(m.k * 3); meeting(N[m.who][0], N[m.who][1], m.k); } });
   cx.globalAlpha = 1;
 }
