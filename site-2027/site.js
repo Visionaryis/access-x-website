@@ -90,7 +90,8 @@ function mark3(x, y, r, got, used) {                 // empty, then a gold credi
   if (used > 0) { dot(x, y, r * used * (1 + .3 * Math.sin(used * Math.PI)), BLUE); cx.strokeStyle = "#fff"; cx.lineWidth = r * .26; cx.lineCap = cx.lineJoin = "round"; line(cx, [[x - r * .43, y], [x - r * .1, y + r * .33], [x + r * .46, y - r * .33]]); }
 }
 function ledger(a, rows) {
-  if (a <= 0) return; const w = 316, x = B[0] - w / 2, y = 456, hh = 36, rh = 48, small = scale < .56, fs = small ? 11 / scale : Math.max(19, 11.5 / scale);
+  if (a <= 0) return; const y = 456, hh = 36, rh = 48, small = scale < .56, fs = small ? 11 / scale : Math.max(19, 11.5 / scale);
+  cx.font = `600 ${fs}px Figtree, sans-serif`; const w = small ? 66 + Math.max(...ENTRIES.map((e) => cx.measureText(e.join(" → ")).width)) : 316, x = B[0] - w / 2;   // on phones the box fits its longest line
   const used = rows.some((r) => r[1] > .5);
   cx.globalAlpha = a; cx.strokeStyle = BLUE; cx.lineWidth = Math.max(3, 1.3 / scale); line(cx, [[B[0], 418], [B[0], y]]);
   cx.fillStyle = "#fff"; cx.fillRect(x, y, w, hh + rh * 3); cx.fillStyle = NAVY; cx.fillRect(x, y, w, hh); cx.strokeStyle = NAVY; cx.lineWidth = Math.max(2, 1 / scale); cx.strokeRect(x, y, w, hh + rh * 3);
@@ -99,7 +100,7 @@ function ledger(a, rows) {
   rows.forEach(([k, u], i) => { const [from, to] = ENTRIES[i], cy = y + hh + rh * (i + .5);
     if (i) { cx.globalAlpha = a * .22; cx.strokeStyle = NAVY; cx.lineWidth = 1.5; line(cx, [[x + 8, cy - rh / 2], [x + w - 8, cy - rh / 2]]); }
     cx.globalAlpha = a * (.3 + .7 * k);
-    if (small) { mark3(x + 27, cy, 17, k, u); cx.fillStyle = NAVY; cx.font = `600 ${fs}px Figtree, sans-serif`; cx.textAlign = "left"; cx.fillText(`${from.replace("Access partner", "Partner")} → ${to === "Access partner" ? "Partner" : to}`, x + 52, cy + 1); return; }
+    if (small) { mark3(x + 27, cy, 17, k, u); cx.fillStyle = NAVY; cx.font = `600 ${fs}px Figtree, sans-serif`; cx.textAlign = "left"; cx.fillText(`${from} → ${to}`, x + 52, cy + 1); return; }
     person(x + 40, cy, 14, ROLE[to]); person(x + 22, cy, 14, ROLE[from]);
     cx.textAlign = "left"; cx.fillStyle = NAVY; cx.font = `600 ${fs}px Figtree, sans-serif`; cx.fillText(`${from} → ${to}`, x + 63, cy - 10);
     if (k <= 0) return; cx.globalAlpha = a * k; cx.fillStyle = u > .5 ? BLUE : "#7a5306"; cx.font = `500 ${fs * .92}px Figtree, sans-serif`; cx.fillText(u > .5 ? "Credit redeemed" : "Attribution received", x + 63, cy + 12); mark3(x + w - 20, cy + 11, 10, k, u); });
