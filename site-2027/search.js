@@ -3,12 +3,12 @@
 const $ = (id) => document.getElementById(id);
 const GOLD = "#b07b14", NAVY = "#0a1a4a", BLUE = "#0a35d6", SOFT = "#44507a", PAPER = "#fffaf1";
 const QUERY = "Private secondaries, Las Vegas";
-const SOURCES = ["Member's network", "Another network", "Company listing", "Web research"];
+const SOURCES = ["Member's network", "Another network", "Company listing", "Event host's list"];
 const RESULTS = [
   ["Person", "Secondaries investor", "Name hidden until you both agree", BLUE],
   ["Company", "Secondaries manager", "Office in Las Vegas", NAVY],
-  ["Offering", "Secondaries fund", "Details once you both agree", GOLD],
-  ["Research", "Secondaries outlook", "Found on the web by a member", SOFT]];
+  ["Deal", "Secondaries fund", "Details once you both agree", GOLD],
+  ["Event", "Secondaries roundtable", "Las Vegas, January 7", SOFT]];
 const END = 20, FADE = .6, STARTS = [0, 4.2, 11.4], HOLD = 17.6;
 const PULL = (i) => 5.4 + i * 1.35, FILE = (i) => 11.6 + i * .3, PAY = (i) => 13.7 + i * .35;
 const WIDE = { w: 1000, h: 620, bar: [170, 14, 660, 66], res: [292, 118, 416, 326], src: [[14, 128, 226, 146], [760, 128, 226, 146], [14, 328, 226, 146], [760, 328, 226, 146]], lib: [292, 538, 416, 66] };
