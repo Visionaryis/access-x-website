@@ -382,3 +382,9 @@ textarea { font: 16px/1.5 var(--sans); padding: 10px 12px; border: 1px solid #0a
 .three.light, .three.light b { color: var(--ink); }
 .three.light { margin-top: 44px; }
 .three.light li { border-color: var(--rule); }
+
+/* search section */
+.sstage { max-width: 1120px; margin: 34px auto 0; }
+.sstage canvas { display: block; width: 100%; aspect-ratio: 1000 / 620; margin-bottom: 26px; }
+#search .kick .soon { margin-left: 6px; }
+@media (max-width: 760px) { .sstage canvas { aspect-ratio: 600 / 960; } }
