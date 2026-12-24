@@ -15,6 +15,7 @@ const WIDE = { w: 1000, h: 620, bar: [170, 14, 660, 66], res: [292, 118, 416, 32
 const TALL = { w: 600, h: 960, bar: [12, 10, 576, 68], res: [40, 286, 520, 348], src: [[12, 116, 278, 140], [310, 116, 278, 140], [12, 664, 278, 140], [310, 664, 278, 140]], lib: [90, 878, 420, 70] };
 
 const cv = $("pool"), c = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+cv.style.cssText = "display:block;width:100%";   // the canvas must never size itself from its own pixels
 let S = WIDE, k = 1, dpr = 1, clock = still ? HOLD : 0, last = performance.now(), paused = still, seen = true, stage = -1;
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const ease = (v) => (v = clamp(v)) < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
